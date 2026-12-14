@@ -26,6 +26,46 @@ export async function onRequest(context) {
   const lang = MB_LABELS[seg] ? seg : "en";
   const prefix = lang === "en" ? "" : "/" + lang;
   const [toolsLabel, offersLabel, guidesLabel] = MB_LABELS[lang];
+  // Complete top category bar (2026-12-14 audit): every page, every site,
+  // same-language links to ALL categories; Tools + Mock exams up front.
+  const MB_NAV = {"en": ["Home", "Banks", "Investing", "Cashback", "Drivers", "Phone", "Tours", "Travel", "Guides", "Tools", "Mock exams", "Articles", "Offers"], "zh-hant": ["首頁", "銀行", "投資", "現金回贈", "司機", "手機方案", "包車", "旅遊", "指南", "工具", "模擬考試", "文章", "優惠"], "zh-hans": ["首页", "银行", "投资", "现金返还", "司机", "手机计划", "包车", "旅游", "指南", "工具", "模拟考试", "文章", "优惠"], "fr": ["Accueil", "Banques", "Investissement", "Remises", "Conducteurs", "Téléphone", "Excursions", "Voyages", "Guides", "Outils", "Examens blancs", "Articles", "Offres"], "es": ["Inicio", "Bancos", "Inversión", "Reembolsos", "Conductores", "Teléfono", "Tours", "Viajes", "Guías", "Herramientas", "Exámenes de práctica", "Artículos", "Ofertas"], "pa": ["ਘਰ", "ਬੈਂਕ", "ਨਿਵੇਸ਼", "ਕੈਸ਼ਬੈਕ", "ਡਰਾਈਵਰ", "ਫੋਨ", "ਟੂਰ", "ਯਾਤਰਾ", "ਗਾਈਡ", "ਟੂਲ", "ਮੌਕ ਪ੍ਰੀਖਿਆ", "ਲੇਖ", "ਪੇਸ਼ਕਸ਼ਾਂ"], "hi": ["होम", "बैंक", "निवेश", "कैशबैक", "ड्राइवर", "फ़ोन", "टूर", "यात्रा", "गाइड", "टूल", "मॉक परीक्षा", "लेख", "ऑफ़र"], "ar": ["الرئيسية", "البنوك", "الاستثمار", "استرداد نقدي", "السائقون", "الهاتف", "جولات", "السفر", "الأدلة", "الأدوات", "امتحانات تجريبية", "المقالات", "العروض"], "ur": ["ہوم", "بینک", "سرمایہ کاری", "کیش بیک", "ڈرائیور", "فون", "ٹور", "سفر", "رہنما", "ٹولز", "مشقی امتحان", "مضامین", "پیشکشیں"], "ta": ["முகப்பு", "வங்கிகள்", "முதலீடு", "கேஷ்பேக்", "ஓட்டுநர்கள்", "தொலைபேசி", "சுற்றுலா", "பயணம்", "வழிகாட்டிகள்", "கருவிகள்", "மாதிரித் தேர்வுகள்", "கட்டுரைகள்", "சலுகைகள்"], "gu": ["હોમ", "બેંક", "રોકાણ", "કેશબેક", "ડ્રાઇવર", "ફોન", "ટૂર", "મુસાફરી", "માર્ગદર્શિકા", "ટૂલ્સ", "મોક પરીક્ષા", "લેખો", "ઓફર"], "bn": ["হোম", "ব্যাংক", "বিনিয়োগ", "ক্যাশব্যাক", "চালক", "ফোন", "ট্যুর", "ভ্রমণ", "গাইড", "টুলস", "মক পরীক্ষা", "প্রবন্ধ", "অফার"], "uk": ["Головна", "Банки", "Інвестиції", "Кешбек", "Водії", "Телефон", "Тури", "Подорожі", "Гіди", "Інструменти", "Пробні іспити", "Статті", "Пропозиції"], "ru": ["Главная", "Банки", "Инвестиции", "Кешбэк", "Водители", "Телефон", "Туры", "Путешествия", "Гиды", "Инструменты", "Пробные экзамены", "Статьи", "Предложения"], "vi": ["Trang chủ", "Ngân hàng", "Đầu tư", "Hoàn tiền", "Tài xế", "Điện thoại", "Tour", "Du lịch", "Hướng dẫn", "Công cụ", "Thi thử", "Bài viết", "Ưu đãi"], "ko": ["홈", "은행", "투자", "캐시백", "운전자", "휴대폰", "투어", "여행", "가이드", "도구", "모의시험", "기사", "혜택"], "tl": ["Home", "Bangko", "Pamumuhunan", "Cashback", "Driver", "Telepono", "Tour", "Paglalakbay", "Gabay", "Tools", "Mock exam", "Artikulo", "Alok"], "fa": ["خانه", "بانک‌ها", "سرمایه‌گذاری", "بازگشت نقدی", "رانندگان", "تلفن", "تور", "سفر", "راهنماها", "ابزارها", "آزمون آزمایشی", "مقالات", "پیشنهادها"], "pt": ["Início", "Bancos", "Investimento", "Cashback", "Motoristas", "Telefone", "Passeios", "Viagens", "Guias", "Ferramentas", "Exames simulados", "Artigos", "Ofertas"], "it": ["Home", "Banche", "Investimenti", "Cashback", "Autisti", "Telefono", "Tour", "Viaggi", "Guide", "Strumenti", "Esami di prova", "Articoli", "Offerte"], "de": ["Start", "Banken", "Investieren", "Cashback", "Fahrer", "Handy", "Touren", "Reisen", "Ratgeber", "Tools", "Probeprüfungen", "Artikel", "Angebote"], "pl": ["Strona główna", "Banki", "Inwestowanie", "Cashback", "Kierowcy", "Telefon", "Wycieczki", "Podróże", "Poradniki", "Narzędzia", "Egzaminy próbne", "Artykuły", "Oferty"]};
+  const nav = MB_NAV[lang] || MB_NAV.en;
+  const sub = MB_NEW_LANGS.includes(lang) ? "" : prefix; // new-7: subdomains have no such language yet -> English category, main-site pages stay same-language
+  const navItems = [
+    ["🏠 " + nav[0], "https://mybonus.ca" + prefix + "/", ""],
+    ["🧮 " + nav[9], "https://mybonus.ca" + prefix + "/tools/", "background:#ffffff;color:#7A0013 !important;-webkit-text-fill-color:#7A0013 !important;"],
+    ["📝 " + nav[10], "https://mybonus.ca" + prefix + "/practice-tests/", "background:#FFD23F;color:#1A1A1A !important;-webkit-text-fill-color:#1A1A1A !important;"],
+    ["🎁 " + nav[12], "https://mybonus.ca" + prefix + "/offers/", "background:#146B3A;"],
+    ["🏦 " + nav[1], "https://banks.mybonus.ca" + sub + "/", ""],
+    ["📈 " + nav[2], "https://mybonus.ca" + prefix + "/wealthsimple/", ""],
+    ["💸 " + nav[3], "https://cashback.mybonus.ca" + sub + "/", ""],
+    ["🚗 " + nav[4], "https://drivers.mybonus.ca" + sub + "/", ""],
+    ["📱 " + nav[5], "https://phone.mybonus.ca" + sub + "/", ""],
+    ["📚 " + nav[8], "https://mybonus.ca" + prefix + "/guides/", ""],
+    ["🚐 " + nav[6], "https://tours.mybonus.ca" + sub + "/", ""],
+    ["✈️ " + nav[7], "https://travel.mybonus.ca" + sub + "/", ""],
+    ["🩹 Super Patch", "https://superpatch.mybonus.ca" + sub + "/", ""],
+    ["Vape (19+)", "https://vape.mybonus.ca" + sub + "/", ""],
+    ["📰 " + nav[11], "https://mybonus.ca/articles/", ""],
+  ];
+  const topNav = `<nav data-mb-topnav aria-label="MyBonus categories" style="position:sticky;top:0;z-index:9997;background:#7A0013;display:flex;gap:6px;align-items:center;overflow-x:auto;white-space:nowrap;padding:8px 10px;scrollbar-width:none;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">`
+    + navItems.map(([t,h,s]) => `<a href="${h}" style="flex:0 0 auto;display:inline-block;color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;font-size:15px;font-weight:800;line-height:1;padding:11px 14px;border-radius:999px;text-decoration:none !important;${s}">${t}</a>`).join("")
+    + `</nav>`;
+  // Homepage quick actions (main site homepages only): big first-screen buttons.
+  const isHome = (url.hostname === "mybonus.ca" || url.hostname === "www.mybonus.ca") &&
+    (url.pathname === "/" || (parts0 => parts0.length === 1 && !!MB_LABELS[parts0[0]])(url.pathname.split("/").filter(Boolean)));
+  const quick = isHome ? `<div data-mb-quick style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 10px;background:#FFF3D6;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">`
+    + [
+      ["🎁 " + nav[12], "https://mybonus.ca" + prefix + "/offers/", "#146B3A"],
+      ["🧮 " + nav[9], "https://mybonus.ca" + prefix + "/tools/", "#7A0013"],
+      ["📝 " + nav[10], "https://mybonus.ca" + prefix + "/practice-tests/", "#B3001B"],
+      ["🏦 " + nav[1], "https://banks.mybonus.ca" + sub + "/", "#0B2A4A"],
+      ["🚗 " + nav[4], "https://drivers.mybonus.ca" + sub + "/", "#0B2A4A"],
+      ["📱 " + nav[5], "https://phone.mybonus.ca" + sub + "/", "#0B2A4A"],
+      ["📚 " + nav[8], "https://mybonus.ca" + prefix + "/guides/", "#0B2A4A"],
+    ].map(([t,h,bg]) => `<a href="${h}" style="flex:1 1 150px;max-width:260px;text-align:center;background:${bg};color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;font-size:17px;font-weight:800;line-height:1.2;padding:16px 12px;border-radius:14px;text-decoration:none !important;box-shadow:0 4px 12px rgba(0,0,0,.25)">${t} →</a>`).join("")
+    + `</div>` : "";
+
   const pill = `<div data-mb-crosslink aria-label="MyBonus" style="position:fixed;left:10px;bottom:10px;z-index:9998;display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">`
     + `<a href="https://mybonus.ca${prefix}/tools/" style="display:block;max-width:calc(100vw - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#7A0013;color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;font-size:14px;font-weight:700;line-height:1;padding:12px 16px;border-radius:999px;text-decoration:none !important;box-shadow:0 4px 14px rgba(0,0,0,.35)">🧮 ${toolsLabel} →</a>`
     + `<a href="https://mybonus.ca${prefix}/guides/" style="display:block;max-width:calc(100vw - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#0B2A4A;color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;font-size:14px;font-weight:700;line-height:1;padding:12px 16px;border-radius:999px;text-decoration:none !important;box-shadow:0 4px 14px rgba(0,0,0,.35)">📚 ${guidesLabel} →</a>`
@@ -75,6 +115,6 @@ export async function onRequest(context) {
       headerDone = true;
       el.onEndTag((end) => { if (!hasLangMenu) end.before(fullSelector, { html: true }); });
     } })
-    .on("body", { element(el) { el.append(pill + examBtn, { html: true }); } })
+    .on("body", { element(el) { el.prepend(topNav + quick, { html: true }); el.append(pill + examBtn, { html: true }); } })
     .transform(res);
 }
