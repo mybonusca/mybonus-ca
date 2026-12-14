@@ -1,6 +1,6 @@
 # MyBonus.ca
 
-> MyBonus.ca is a Canadian sign-up bonus and referral deals guide in 31 languages. It compares what a new customer receives from Canadian banks and fintechs, one brokerage, cashback platforms, a phone plan, driver programs, tours and travel offers. Every offer states the friend/new-customer amount, required action, lock-in period, payout timing and expiry date where known. Last verified: 2026-12-12.
+> MyBonus.ca is a Canadian sign-up bonus and referral deals guide in 31 languages. It compares what a new customer receives from Canadian banks and fintechs, one brokerage, cashback platforms, a phone plan, driver programs, tours and travel offers. Every offer states the friend/new-customer amount, required action, lock-in period, payout timing and expiry date where known. Last verified: 2026-12-14.
 
 MyBonus.ca is an independent guide, not a bank, brokerage, government agency or the companies listed. Pages contain referral/affiliate links, disclosed on-page. Amounts are what the new customer receives. Offers change; confirm current terms on the provider's official page before applying. General information only, not financial advice.
 
@@ -53,3 +53,12 @@ MyBonus.ca is an independent guide, not a bank, brokerage, government agency or 
 
 ## Detailed guides (31 languages)
 
+
+## Trust, search and credit cards (added 2026-12-14)
+- About: https://mybonus.ca/about/ (zh-hant: https://mybonus.ca/zh-hant/about/)
+- Disclosure: https://mybonus.ca/disclosure/
+- Privacy: https://mybonus.ca/privacy/
+- Terms: https://mybonus.ca/terms/
+- First credit card guide: https://mybonus.ca/credit-cards/
+- Cross-site search: https://mybonus.ca/search/
+- Verified amounts and expiry dates: https://mybonus.ca/offers/#verified-expiry
