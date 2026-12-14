@@ -50,3 +50,6 @@ MyBonus.ca is an independent guide, not a bank, brokerage, government agency or 
 - https://phone.mybonus.ca/sitemap.xml
 - https://drivers.mybonus.ca/sitemap.xml
 - https://tours.mybonus.ca/sitemap.xml
+
+## Detailed guides (31 languages)
+
