@@ -30,6 +30,9 @@ export async function onRequest(context) {
     + `<a href="https://mybonus.ca${prefix}/tools/" style="display:block;max-width:calc(100vw - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#7A0013;color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;font-size:14px;font-weight:700;line-height:1;padding:12px 16px;border-radius:999px;text-decoration:none !important;box-shadow:0 4px 14px rgba(0,0,0,.35)">🧮 ${toolsLabel} →</a>`
     + `<a href="https://mybonus.ca${prefix}/guides/" style="display:block;max-width:calc(100vw - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#0B2A4A;color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;font-size:14px;font-weight:700;line-height:1;padding:12px 16px;border-radius:999px;text-decoration:none !important;box-shadow:0 4px 14px rgba(0,0,0,.35)">📚 ${guidesLabel} →</a>`
     + `<a href="https://mybonus.ca${prefix}/offers/" style="display:block;max-width:calc(100vw - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#146B3A;color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;font-size:14px;font-weight:700;line-height:1;padding:12px 16px;border-radius:999px;text-decoration:none !important;box-shadow:0 4px 14px rgba(0,0,0,.35)">🎁 ${offersLabel} →</a></div>`;
+
+  const examLabel = lang === "zh-hant" ? "📝 模擬考試：入籍・駕照・商業車・網約車司機" : lang === "zh-hans" ? "📝 模拟考试：入籍・驾照・商业车・网约车司机" : "📝 Mock exams: citizenship · licence · commercial · rideshare driver";
+  const examBtn = (/\/(tools)(\/|$)/.test(url.pathname)) ? `<a data-mb-exam-btn href="https://mybonus.ca${prefix}/practice-tests/" style="position:fixed;right:10px;bottom:10px;z-index:9998;display:block;max-width:calc(100vw - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#B3001B;color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;font-size:16px;font-weight:800;line-height:1;padding:16px 20px;border-radius:999px;text-decoration:none !important;box-shadow:0 6px 18px rgba(0,0,0,.4);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">${examLabel} →</a>` : "";
   // Language menu: append the 7 new languages to any existing language
   // <select> or .langs link list; pages with neither (e.g. new-language
   // core pages, offers/compare) get a full 38-language selector in header.
@@ -72,6 +75,6 @@ export async function onRequest(context) {
       headerDone = true;
       el.onEndTag((end) => { if (!hasLangMenu) end.before(fullSelector, { html: true }); });
     } })
-    .on("body", { element(el) { el.append(pill, { html: true }); } })
+    .on("body", { element(el) { el.append(pill + examBtn, { html: true }); } })
     .transform(res);
 }
