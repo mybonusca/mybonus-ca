@@ -122,6 +122,6 @@ MyBonus.ca is an independent guide, not a bank, brokerage, government agency or 
 - [Free guides index](https://mybonus.ca/guides/): deadline tracker, newcomer checklist, practice tests, comparison tables, PDF checklist. Same pages under /<lang>/ for 38 languages.
 - [Deadlines & expiry tracker](https://mybonus.ca/seasonal/): RESP CESG Dec 31 2026, CIBC $100 until Feb 2 2027, TFSA Jan 1, tax Apr 30, with countdowns.
 - [Newcomer checklist](https://mybonus.ca/newcomers/): SIN, bank, phone, health card, licence, CCB, RESP, taxes — interactive, official links.
-- [Practice tests](https://mybonus.ca/practice-tests/): 20 original questions, Canadian citizenship + Ontario G1, instant scoring. Not official test questions.
+- [Practice tests](https://mybonus.ca/practice-tests/): 35 original questions: citizenship + Ontario G1 + rideshare driver mock exam (Toronto PTC + other cities), instant scoring. Not official test questions.
 - [Comparison tables](https://mybonus.ca/compare/): bank bonuses, cashback, phone plans, driver sign-up side by side.
 - [Free PDF checklist](https://mybonus.ca/free-money-checklist/): one-page Canada free-money checklist, PDF at https://mybonus.ca/guides/free-money-checklist.pdf
