@@ -437,6 +437,29 @@ function mbSubdir(html){
     return "https://mybonus.ca/"+sec+path;
   });
 }
+
+// Dedupe injected blocks (2026-12-15): migrated/baked pages already contain
+// topnav/welcome/crosslink/etc from an earlier middleware pass; injection
+// added a second copy. Keep the first of each marker, drop later copies.
+function mbDedupe(html){
+  const blocks=[
+    /<nav data-mb-topnav[\s\S]*?<\/nav>/g,
+    /<div data-mb-welcome[\s\S]*?<\/div>/g,
+    /<div data-mb-crosslink[\s\S]*?<\/div>/g,
+    /<div data-mb-quick[\s\S]*?<\/div>/g,
+    /<div data-mb-nclex-home[\s\S]*?<\/div>/g,
+    /<div data-mb-joinbar[\s\S]*?<\/div>/g,
+    /<style data-mb-contrast>[\s\S]*?<\/style>/g,
+    /<a data-mb-exam-btn[\s\S]*?<\/a>/g,
+    /<p data-mb-contact-link>[\s\S]*?<\/p>/g,
+    /<label data-mb-langpick[\s\S]*?<\/label>/g,
+  ];
+  for(const re of blocks){
+    let seen=false;
+    html=html.replace(re,function(m){if(seen)return "";seen=true;return m;});
+  }
+  return html;
+}
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   { const cm=url.pathname.match(/^\/(?:([a-z-]+)\/)?contact\/$/); if(cm&&(url.hostname==="mybonus.ca"||url.hostname==="www.mybonus.ca")&&(!cm[1]||MB_ADS.langs.includes(cm[1]))) return new Response(mbContactPage(cm[1]||"en"),{headers:{"content-type":"text/html; charset=utf-8"}}); }
@@ -572,5 +595,5 @@ export async function onRequest(context) {
   const mbHeaders = new Headers(mbTransformed.headers);
   mbHeaders.delete("content-length");
   if (/\/(search)\/$/.test(url.pathname)) mbHeaders.set("x-robots-tag", "noindex, follow");
-  return new Response(mbSubdir(mbEnOrig(url, mbAdCode(url, mbSeo(url, mbAdsense(url, mbAudited))))), { status: mbTransformed.status, headers: mbHeaders });
+  return new Response(mbDedupe(mbSubdir(mbEnOrig(url, mbAdCode(url, mbSeo(url, mbAdsense(url, mbAudited)))))), { status: mbTransformed.status, headers: mbHeaders });
 }
