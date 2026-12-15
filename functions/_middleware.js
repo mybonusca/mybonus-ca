@@ -419,6 +419,18 @@ function mbEnOrig(url,html){
   return html+tag;
 }
 
+
+// Subdir migration 2026-12-15: rewrite old subdomain URLs in served HTML
+function mbSubdir(html){
+  const LANGS=new Set("am ar bn de el es fa fr gu he hi id it ja ko nl pa pl pt ro ru ta th tl tr uk ur vi zh-hans zh-hant ml sr hr te so ps ti".split(" "));
+  return html.replace(/https:\/\/(banks|cashback|phone|drivers|tours|travel)\.mybonus\.ca(\/[^\s"'<>)]*)?/g,(m,sec,path)=>{
+    path=path||"/";
+    path=path.replace(/\/gcr(\/|$)/,"/great-canadian-rebates$1").replace(/\/toronto(\/|$)/,"/toronto-gta$1");
+    const parts=path.split("/").filter(Boolean);
+    if(parts.length&&LANGS.has(parts[0])) return "https://mybonus.ca/"+parts[0]+"/"+sec+"/"+parts.slice(1).join("/")+(parts.length>1?"/":"");
+    return "https://mybonus.ca/"+sec+path;
+  });
+}
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   { const cm=url.pathname.match(/^\/(?:([a-z-]+)\/)?contact\/$/); if(cm&&(url.hostname==="mybonus.ca"||url.hostname==="www.mybonus.ca")&&(!cm[1]||MB_ADS.langs.includes(cm[1]))) return new Response(mbContactPage(cm[1]||"en"),{headers:{"content-type":"text/html; charset=utf-8"}}); }
@@ -551,5 +563,5 @@ export async function onRequest(context) {
   const mbHeaders = new Headers(mbTransformed.headers);
   mbHeaders.delete("content-length");
   if (/\/(search)\/$/.test(url.pathname)) mbHeaders.set("x-robots-tag", "noindex, follow");
-  return new Response(mbEnOrig(url, mbAdCode(url, mbSeo(url, mbAdsense(url, mbAudited)))), { status: mbTransformed.status, headers: mbHeaders });
+  return new Response(mbSubdir(mbEnOrig(url, mbAdCode(url, mbSeo(url, mbAdsense(url, mbAudited))))), { status: mbTransformed.status, headers: mbHeaders });
 }
