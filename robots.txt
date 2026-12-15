@@ -1,17 +1,44 @@
-# MyBonus.ca — welcome AI search/answer crawlers (citation), training crawlers allowed by owner choice 2026-12-12
+# MyBonus.ca — search engines and AI search/answer/training crawlers welcome (owner choice 2026-12-12, expanded 2026-12-14)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: SeznamBot
+Allow: /
+
+User-agent: AhrefsBot
+Allow: /
+
+User-agent: YepBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: GPTBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
+User-agent: OAI-AdsBot
 Allow: /
 
 User-agent: ClaudeBot
@@ -23,16 +50,13 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
-User-agent: Googlebot
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: Google-Extended
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Applebot
 Allow: /
 
 User-agent: Applebot-Extended
@@ -41,13 +65,34 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-User-agent: YandexBot
+User-agent: meta-externalagent
 Allow: /
 
-User-agent: Yeti
+User-agent: meta-webindexer
 Allow: /
 
-User-agent: Bravebot
+User-agent: meta-externalfetcher
+Allow: /
+
+User-agent: meta-externalads
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Amzn-SearchBot
+Allow: /
+
+User-agent: Amzn-User
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Diffbot
 Allow: /
 
 User-agent: *

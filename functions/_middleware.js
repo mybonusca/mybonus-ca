@@ -119,6 +119,70 @@ function mbAudit(url, html) {
   return html;
 }
 
+// SEO/GEO fix 2026-12-14: meta/OG/Twitter fill, Organization/WebSite/Breadcrumb
+// schema, hreflang set completion, FAQ schema from visible Q&A, single H1.
+function mbSeo(url, html) {
+  if (/http-equiv="refresh"/i.test(html)) return html;
+  const host = url.hostname.replace(/^www\./, "");
+  const parts = url.pathname.split("/").filter(Boolean);
+  let lang = "en", rest = parts;
+  if (MB_AUDIT_LANGS38.includes(parts[0])) { lang = parts[0]; rest = parts.slice(1); }
+  const restPath = "/" + (rest.length ? rest.join("/") + "/" : "");
+  const esc = s => s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+  const strip = s => s.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/\s+/g," ").trim();
+  const title = strip((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||"MyBonus.ca");
+  let desc = (html.match(/<meta[^>]+name="description"[^>]*content="([^"]*)"/i)||html.match(/<meta[^>]+content="([^"]*)"[^>]*name="description"/i)||[])[1]||"";
+  if (!desc) {
+    const ps = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>strip(m[1])).filter(t=>t.length>=50);
+    desc = (ps[0]||title).slice(0,160);
+    html = html.replace("</head>", `<meta name="description" content="${esc(desc)}"></head>`);
+  }
+  const canon = (html.match(/<link rel="canonical" href="([^"]+)"/)||[])[1] || ("https://"+host+url.pathname);
+  const ogImg = "https://tours.mybonus.ca/assets/cover-1640x924.png";
+  let add = "";
+  const has = re => re.test(html);
+  if (!has(/property="og:title"/)) add += `<meta property="og:title" content="${esc(title)}">`;
+  if (!has(/property="og:description"/)) add += `<meta property="og:description" content="${esc(desc)}">`;
+  if (!has(/property="og:url"/)) add += `<meta property="og:url" content="${esc(canon)}">`;
+  if (!has(/property="og:type"/)) add += `<meta property="og:type" content="website">`;
+  if (!has(/property="og:image"/)) add += `<meta property="og:image" content="${ogImg}">`;
+  if (!has(/property="og:site_name"/)) add += `<meta property="og:site_name" content="MyBonus.ca">`;
+  if (!has(/name="twitter:card"/)) add += `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${ogImg}">`;
+  // hreflang: complete an incomplete set (e.g. only new-7 present)
+  const hreCount = (html.match(/rel="alternate" hreflang=/g)||[]).length;
+  const single = rest[0]==="articles" || rest[0]==="links" || rest.join("/")==="wealthsimple";
+  if (hreCount>=2 && hreCount<30 && !single) {
+    const langs = host==="mybonus.ca" ? MB_AUDIT_LANGS38 : MB_AUDIT_LANGS38.filter(c=>!MB_AUDIT_NEW7.includes(c));
+    const href = c => "https://"+host+(c==="en"?"":"/"+c)+restPath;
+    html = html.replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]*">/g,"");
+    add += langs.map(c=>`<link rel="alternate" hreflang="${c}" href="${href(c)}">`).join("")
+      + `<link rel="alternate" hreflang="x-default" href="${href("en")}">`;
+  }
+  // schema graph: Organization / WebSite / BreadcrumbList when missing
+  const graph = [];
+  if (!html.includes('"Organization"')) graph.push({"@type":"Organization","@id":"https://mybonus.ca/#organization","name":"MyBonus.ca","url":"https://mybonus.ca/","logo":ogImg,"sameAs":["https://www.facebook.com/mybonus.ca","https://www.instagram.com/mybonus.ca/","https://www.threads.com/@mybonus.ca","https://x.com/MyBonusCanada","https://www.tiktok.com/@mybonus.ca","https://www.youtube.com/@MyBonusCA","https://www.pinterest.com/mybonusca/","https://t.me/MyBonusCA"]});
+  if (!html.includes('"WebSite"')) graph.push({"@type":"WebSite","@id":"https://"+host+"/#website","name":"MyBonus.ca","url":"https://"+host+"/","inLanguage":lang,"publisher":{"@id":"https://mybonus.ca/#organization"}});
+  if (!html.includes('"BreadcrumbList"') && rest.length) {
+    const items=[{"@type":"ListItem","position":1,"name":"MyBonus.ca","item":"https://"+host+(lang==="en"?"":"/"+lang)+"/"}];
+    let acc = lang==="en"?"":"/"+lang;
+    rest.forEach((seg,i)=>{ acc += "/"+seg; items.push({"@type":"ListItem","position":i+2,"name": i===rest.length-1?title:seg.replace(/-/g," "),"item":"https://"+host+acc+"/"}); });
+    graph.push({"@type":"BreadcrumbList","itemListElement":items});
+  }
+  if (graph.length) add += `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@graph":graph})}</script>`;
+  // FAQ schema from visible <details> Q&A when missing
+  if (!html.includes("FAQPage")) {
+    const qa=[...html.matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi)]
+      .map(m=>[strip(m[1]),strip(m[2])]).filter(([q,a])=>q.length>=8&&a.length>=20).slice(0,10);
+    if (qa.length>=2) add += `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":qa.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))})}</script>`;
+  }
+  if (add) html = html.replace("</head>", add+"</head>");
+  // single H1: demote extras
+  let seen=false;
+  html = html.replace(/<h1([\s>])/gi,(m,c)=>{ if(!seen){seen=true;return m;} return "<h2"+c; });
+  if (seen) { let n=0; html = html.replace(/<\/h1>/gi,()=> (++n===1?"</h1>":"</h2>")); }
+  return html;
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   if (url.hostname === "mybonus-ca.pages.dev") {
@@ -236,5 +300,5 @@ export async function onRequest(context) {
   const mbHeaders = new Headers(mbTransformed.headers);
   mbHeaders.delete("content-length");
   if (/\/(search)\/$/.test(url.pathname)) mbHeaders.set("x-robots-tag", "noindex, follow");
-  return new Response(mbAudited, { status: mbTransformed.status, headers: mbHeaders });
+  return new Response(mbSeo(url, mbAudited), { status: mbTransformed.status, headers: mbHeaders });
 }
