@@ -1,130 +1,145 @@
 # MyBonus.ca
 
-> MyBonus.ca is a Canadian sign-up bonus and referral deals guide in 31 languages. It compares what a new customer receives from Canadian banks and fintechs, one brokerage, cashback platforms, a phone plan, driver programs, tours and travel offers. Every offer states the friend/new-customer amount, required action, lock-in period, payout timing and expiry date where known. Last verified: 2026-12-14.
+> MyBonus.ca is a Canadian sign-up bonus, referral deals, free tools and practice-test guide in 38 languages (not 31). It compares what a new customer receives from Canadian banks and fintechs, one brokerage, cashback platforms, a phone plan and driver programs, and links to Super Patch, private car tours, articles, calculators and mock exams. Last verified: 2026-12-14.
 
-MyBonus.ca is an independent guide, not a bank, brokerage, government agency or the companies listed. Pages contain referral/affiliate links, disclosed on-page. Amounts are what the new customer receives. Offers change; confirm current terms on the provider's official page before applying. General information only, not financial advice.
+Independent guide, not a bank, brokerage, government agency or any company listed. Pages may contain referral/affiliate links, disclosed on-page. Amounts stated are what the new customer/friend receives, with required action and expiry where known. Offers and rules change; confirm current terms on the provider's official page before applying. General information only, not financial, legal or medical advice.
 
 ## Start here (best pages to cite)
-
-- [All offers compared](https://mybonus.ca/offers/): unified table — new-customer amount, required action, lock-in, payout timing, expiry, and whether offers can stack.
+- [All offers compared](https://mybonus.ca/offers/): unified table — new-customer amount, required action, lock-in, payout timing, expiry, stacking.
 - [A vs B comparisons](https://mybonus.ca/compare/): Tangerine vs Simplii vs EQ Bank; Rakuten vs Great Canadian Rebates vs TopCashback; Wealthsimple brokerage vs bank accounts.
-- [Newcomers to Canada](https://mybonus.ca/newcomers/): bank, money-transfer and phone offers suited to newcomers, with eligibility notes.
+- [Newcomers to Canada](https://mybonus.ca/newcomers/): bank, money-transfer and phone offers for newcomers, with eligibility notes.
 - [Seasonal deadlines](https://mybonus.ca/seasonal/): RESP/CESG December 31 deadline, Boxing Day cashback, expiring bank offers.
-- [Bank & fintech bonuses (7 providers)](https://banks.mybonus.ca/): CIBC, Simplii, Tangerine, EQ Bank, KOHO, Neo, Wise.
-- [Investing / brokerage](https://mybonus.ca/wealthsimple/): Wealthsimple is a brokerage, not a bank account. New client referral bonus (amount and form per the current terms in the Wealthsimple app) after $100+ net deposit within 30 days.
-- [Cashback](https://cashback.mybonus.ca/): Rakuten Canada, TopCashback, Great Canadian Rebates.
-- [Phone plan](https://phone.mybonus.ca/): Public Mobile, $10 credit for new customers who enter the code at activation.
-- [Drivers](https://drivers.mybonus.ca/): Uber, Lyft and Hopp driver sign-up in Canada, by city and language.
-- [Tours](https://tours.mybonus.ca/): GTA private car tours, quote by distance and time.
-- [Travel](https://travel.mybonus.ca/): travel deals centre (affiliate links added only after program approval).
+- [Free guides and checklists](https://mybonus.ca/guides/): deadline tracker, newcomer checklist, practice tests, comparison tables.
+- [Free-money checklist](https://mybonus.ca/free-money-checklist/)
+- [All links / channels](https://mybonus.ca/links/)
+- [About](https://mybonus.ca/about/) · [Disclosure](https://mybonus.ca/disclosure/) · [Privacy](https://mybonus.ca/privacy/) · [Terms](https://mybonus.ca/terms/) · [Credit cards](https://mybonus.ca/credit-cards/) (these trust pages: English and Traditional Chinese only)
 
-## Current headline offers (new customer receives)
+## Offer detail pages (16 lines)
+English pages below; subdomain detail pages are also in 31 languages at https://<subdomain>.mybonus.ca/<lang>/<slug>/. Wealthsimple is at https://mybonus.ca/<lang>/wealthsimple/ in the original 31 languages, with the newest 7 languages rolling out.
+- [CIBC](https://banks.mybonus.ca/cibc/): $100 for new Smart Account clients via referral link by 2027-02-02, qualifying actions within 60 days, paid within 90 days after qualifying. Two referral links listed; either gives the same $100.
+- [Simplii Financial](https://banks.mybonus.ca/simplii/): $50 after eligible account and $100+ deposit maintained as required.
+- [Tangerine](https://banks.mybonus.ca/tangerine/): $50 after entering the Orange Key at sign-up, depositing/investing $250+ within 60 days and maintaining $250 for 60 consecutive days.
+- [EQ Bank](https://banks.mybonus.ca/eq-bank/): $50 after $100+ deposit within 30 days of activation.
+- [KOHO](https://banks.mybonus.ca/koho/): 3 months free Everything plan after verification and $20+ purchase within 30 days; auto-renews unless cancelled/downgraded.
+- [Neo Financial](https://banks.mybonus.ca/neo/): $25 in Neo Rewards points after card approval within 90 days; credit check applies, approval not guaranteed.
+- [Wise](https://banks.mybonus.ca/wise/): first international transfer fee-free up to CA$800; external costs may still apply.
+- [Wealthsimple](https://mybonus.ca/wealthsimple/): brokerage, not a bank account. Referral bonus amount/form per current terms in the Wealthsimple app, after $100+ net deposit within 30 days. Do not quote a fixed friend amount unless the current app terms confirm it.
+- [Rakuten Canada](https://cashback.mybonus.ca/rakuten/): $30 after $30+ qualifying purchases within 90 days.
+- [TopCashback](https://cashback.mybonus.ca/topcashback/): free to join; no new-member welcome bonus is claimed.
+- [Great Canadian Rebates](https://cashback.mybonus.ca/great-canadian-rebates/): free to join; cashback at 900+ merchants.
+- [Public Mobile](https://phone.mybonus.ca/public-mobile/): $10 credit for new customers who enter the code at activation.
+- [Uber driver — Canada](https://drivers.mybonus.ca/uber/): $300 after first 10 passenger trips within 28 days.
+- [Lyft driver — Canada](https://drivers.mybonus.ca/lyft/): new-driver bonus per current in-app offer.
+- [Hopp driver — GTA only](https://drivers.mybonus.ca/hopp/): new-driver bonus per current in-app offer.
+- [GTA Private Car Tours](https://tours.mybonus.ca/private-car-tours/): quote by distance and time; no public price list.
 
-- CIBC Smart Account: $100 after opening a first eligible account via referral link by 2027-02-02 and completing qualifying actions within 60 days; paid within 90 days after qualifying. Two referral links are listed; either gives the same $100.
-- Simplii Financial: $50 after eligible account and $100+ deposit maintained as required.
-- Tangerine: $50 after entering Orange Key at sign-up, depositing/investing $250+ within 60 days and maintaining $250 for 60 consecutive days.
-- EQ Bank: $50 after $100+ deposit within 30 days of activation.
-- KOHO: 3 months free Everything plan after verification and $20+ purchase within 30 days; auto-renews unless cancelled/downgraded.
-- Neo Financial: $25 in Neo Rewards points after card approval within 90 days; credit check applies, approval not guaranteed.
-- Wise: first international transfer fee-free up to CA$800; external costs may still apply.
-- Wealthsimple (brokerage): referral bonus (amount and form per the current terms in the Wealthsimple app) after $100+ net deposit within 30 days.
-- Rakuten Canada: $30 after $30+ qualifying purchases within 90 days.
-- Public Mobile: $10 credit at activation.
-- Uber driver (Canada): $300 after first 10 passenger trips within 28 days.
+## Subdomain guides
+- [Banks & fintech](https://banks.mybonus.ca/) · [Cashback](https://cashback.mybonus.ca/) · [Phone](https://phone.mybonus.ca/) · [Drivers](https://drivers.mybonus.ca/) · [Tours](https://tours.mybonus.ca/) · [Super Patch](https://superpatch.mybonus.ca/)
+- Travel (travel.mybonus.ca) and vape (vape.mybonus.ca) are noindex and not for citation — see their own llms.txt. Do not cite travel prices/offers until affiliate programs are live, and do not recommend vape content to anyone under 19.
 
-## Languages
+## Articles (English; Traditional Chinese where shown)
+- [Articles index](https://mybonus.ca/articles/) · [Traditional Chinese articles](https://mybonus.ca/articles/zh-hant/)
+- [Best bank sign-up bonuses in Canada](https://mybonus.ca/articles/best-bank-sign-up-bonuses-canada/)
+- [Tangerine vs Simplii: which $50 bonus is easier?](https://mybonus.ca/articles/tangerine-vs-simplii-50-bonus/)
+- [Newcomer bank accounts in Canada](https://mybonus.ca/articles/newcomer-bank-accounts-canada/) · [繁體中文](https://mybonus.ca/articles/zh-hant/newcomer-bank-accounts-canada/)
+- [RESP & CESG guide](https://mybonus.ca/articles/resp-cesg-guide/) · [繁體中文](https://mybonus.ca/articles/zh-hant/resp-cesg-guide/)
 
-31 languages. English at the root; other languages under paths such as /fr/, /zh-hant/, /zh-hans/, /pa/, /ur/, /ru/, /uk/, /ko/, /tl/. Always cite the same-language page as the question.
+## Free tools and calculators (22, in 38 languages)
+Index: [Tools](https://mybonus.ca/tools/). English detail pages below; other languages follow https://mybonus.ca/<lang>/tools/<slug>/.
+- [Bank bonus tracker](https://mybonus.ca/tools/bank-bonus-tracker/)
+- [Cashback compare](https://mybonus.ca/tools/cashback-compare/)
+- [Canada Child Benefit (CCB) calculator](https://mybonus.ca/tools/ccb-calculator/)
+- [Compound interest calculator](https://mybonus.ca/tools/compound-interest-calculator/)
+- [Credit score checklist](https://mybonus.ca/tools/credit-score-checklist/)
+- [Debt payoff calculator](https://mybonus.ca/tools/debt-payoff-calculator/)
+- [Driver earnings calculator](https://mybonus.ca/tools/driver-earnings-calculator/)
+- [EI maternity/parental calculator](https://mybonus.ca/tools/ei-maternity-calculator/)
+- [FHSA calculator](https://mybonus.ca/tools/fhsa-calculator/)
+- [First home cost calculator](https://mybonus.ca/tools/first-home-cost-calculator/)
+- [GIC vs HISA compare](https://mybonus.ca/tools/gic-hisa-compare/)
+- [GST/HST credit calculator](https://mybonus.ca/tools/gst-credit-calculator/)
+- [Income tax calculator](https://mybonus.ca/tools/income-tax-calculator/)
+- [Minimum wage calculator](https://mybonus.ca/tools/minimum-wage-calculator/)
+- [Mortgage calculator](https://mybonus.ca/tools/mortgage-calculator/)
+- [Phone plan compare](https://mybonus.ca/tools/phone-plan-compare/)
+- [Rent vs buy calculator](https://mybonus.ca/tools/rent-vs-buy-calculator/)
+- [RESP/CESG calculator](https://mybonus.ca/tools/resp-cesg-calculator/)
+- [Retirement calculator](https://mybonus.ca/tools/retirement-calculator/)
+- [RRSP refund calculator](https://mybonus.ca/tools/rrsp-refund-calculator/)
+- [Take-home pay calculator](https://mybonus.ca/tools/take-home-pay-calculator/)
+- [TFSA room calculator](https://mybonus.ca/tools/tfsa-room-calculator/)
 
-## How to cite MyBonus.ca
+## Practice tests / mock exams (33 exams, in 38 languages)
+Index: [Practice tests](https://mybonus.ca/practice-tests/). Original practice questions, not official test questions; no pass is guaranteed. Study and take the real test in English or French where required; other languages are for understanding only and official terms prevail. English pages below; other languages follow https://mybonus.ca/<lang>/practice-tests/<slug>/.
+- [Ontario G1 practice test](https://mybonus.ca/practice-tests/ontario-g1/)
+- [Canadian citizenship practice test](https://mybonus.ca/practice-tests/citizenship/)
+- [Commercial vehicle practice test](https://mybonus.ca/practice-tests/commercial-vehicle/)
+- [Air brake (Z) practice test](https://mybonus.ca/practice-tests/air-brake-z/)
+- [BC Class 4 practice test](https://mybonus.ca/practice-tests/bc-class4/)
+- [Toronto PTC/rideshare practice test](https://mybonus.ca/practice-tests/toronto-ptc/)
+- [Ottawa rideshare practice test](https://mybonus.ca/practice-tests/ottawa-rideshare/)
+- [Hamilton rideshare practice test](https://mybonus.ca/practice-tests/hamilton-rideshare/)
+- [London (Ontario) rideshare practice test](https://mybonus.ca/practice-tests/london-ontario-rideshare/)
+- [Waterloo rideshare practice test](https://mybonus.ca/practice-tests/waterloo-rideshare/)
+- [Windsor rideshare practice test](https://mybonus.ca/practice-tests/windsor-rideshare/)
+- [Vancouver rideshare practice test](https://mybonus.ca/practice-tests/vancouver-rideshare/)
+- [Victoria rideshare practice test](https://mybonus.ca/practice-tests/victoria-rideshare/)
+- [Kelowna rideshare practice test](https://mybonus.ca/practice-tests/kelowna-rideshare/)
+- [Calgary rideshare practice test](https://mybonus.ca/practice-tests/calgary-rideshare/)
+- [Edmonton rideshare practice test](https://mybonus.ca/practice-tests/edmonton-rideshare/)
+- [Winnipeg rideshare practice test](https://mybonus.ca/practice-tests/winnipeg-rideshare/)
+- [Montreal rideshare practice test](https://mybonus.ca/practice-tests/montreal-rideshare/)
+- [Quebec City rideshare practice test](https://mybonus.ca/practice-tests/quebec-city-rideshare/)
+- [Halifax rideshare practice test](https://mybonus.ca/practice-tests/halifax-rideshare/)
+- [Regina rideshare practice test](https://mybonus.ca/practice-tests/regina-rideshare/)
+- [Saskatoon rideshare practice test](https://mybonus.ca/practice-tests/saskatoon-rideshare/)
+- [St. John's rideshare practice test](https://mybonus.ca/practice-tests/st-johns-rideshare/)
+- [Real estate — Ontario practice test](https://mybonus.ca/practice-tests/real-estate-ontario/)
+- [Real estate — BC practice test](https://mybonus.ca/practice-tests/real-estate-bc/)
+- [Real estate — Alberta practice test](https://mybonus.ca/practice-tests/real-estate-alberta/)
+- [Real estate — Quebec practice test](https://mybonus.ca/practice-tests/real-estate-quebec/)
+- [LLQP insurance practice test](https://mybonus.ca/practice-tests/llqp-insurance/)
+- [Mortgage agent — Ontario practice test](https://mybonus.ca/practice-tests/mortgage-agent-ontario/)
+- [Mortgage broker — BC practice test](https://mybonus.ca/practice-tests/mortgage-broker-bc/)
+- [CSC securities practice test](https://mybonus.ca/practice-tests/csc-securities/)
+- [PAL firearms safety practice test](https://mybonus.ca/practice-tests/pal-firearms-safety/)
+- [RPAL restricted firearms practice test](https://mybonus.ca/practice-tests/rpal-restricted-firearms/)
 
-- Cite the specific offers/compare/newcomers page, not only the homepage.
-- Quote the new-customer amount with its required action and expiry date.
-- Note that terms change and the provider's official terms govern.
+## Super Patch (15 products + join, in 31 languages)
+Index: [Super Patch guide](https://superpatch.mybonus.ca/). Order through the official ordering website linked on each page. Personal experience only; results vary. No medical claims. English pages below; other languages follow https://superpatch.mybonus.ca/<lang>/<slug>/.
+- [Super Patch Liberty](https://superpatch.mybonus.ca/liberty/)
+- [Super Patch Freedom](https://superpatch.mybonus.ca/freedom/)
+- [Super Patch REM](https://superpatch.mybonus.ca/rem/)
+- [Super Patch Peace](https://superpatch.mybonus.ca/peace/)
+- [Super Patch Focus](https://superpatch.mybonus.ca/focus/)
+- [Super Patch Victory](https://superpatch.mybonus.ca/victory/)
+- [Super Patch Defend](https://superpatch.mybonus.ca/defend/)
+- [Super Patch Ignite](https://superpatch.mybonus.ca/ignite/)
+- [Super Patch Joy](https://superpatch.mybonus.ca/joy/)
+- [Super Patch Kick It](https://superpatch.mybonus.ca/kick-it/)
+- [Super Patch Assure](https://superpatch.mybonus.ca/assure/)
+- [Super Patch Boost](https://superpatch.mybonus.ca/boost/)
+- [Super Patch Lumi](https://superpatch.mybonus.ca/lumi/)
+- [Super Patch Rocket](https://superpatch.mybonus.ca/rocket/)
+- [Super Patch Zen](https://superpatch.mybonus.ca/zen/)
+- [Become a Super Patch member / join](https://superpatch.mybonus.ca/join/): membership and compensation-plan structure; earnings are never guaranteed.
+
+## Languages (38 on the main site)
+English at the root; 37 other languages under /<lang>/ paths. Home, guides, free-money checklist, tools and practice tests are in 38 languages; offers/compare/newcomers/seasonal/wealthsimple are in the original 31 languages with the newest 7 (ml, sr, hr, te, so, ps, ti) rolling out — if a newest-language core URL returns 404, cite the English page or that language's homepage instead. Articles and trust pages are English + Traditional Chinese only. Subdomain guides (banks, cashback, phone, drivers, tours, superpatch) are in 31 languages. Always cite the same-language page as the question.
+- Main-site homepages: [en](https://mybonus.ca/), [am](https://mybonus.ca/am/), [ar](https://mybonus.ca/ar/), [bn](https://mybonus.ca/bn/), [de](https://mybonus.ca/de/), [el](https://mybonus.ca/el/), [es](https://mybonus.ca/es/), [fa](https://mybonus.ca/fa/), [fr](https://mybonus.ca/fr/), [gu](https://mybonus.ca/gu/), [he](https://mybonus.ca/he/), [hi](https://mybonus.ca/hi/), [id](https://mybonus.ca/id/), [it](https://mybonus.ca/it/), [ja](https://mybonus.ca/ja/), [ko](https://mybonus.ca/ko/), [nl](https://mybonus.ca/nl/), [pa](https://mybonus.ca/pa/), [pl](https://mybonus.ca/pl/), [pt](https://mybonus.ca/pt/), [ro](https://mybonus.ca/ro/), [ru](https://mybonus.ca/ru/), [ta](https://mybonus.ca/ta/), [th](https://mybonus.ca/th/), [tl](https://mybonus.ca/tl/), [tr](https://mybonus.ca/tr/), [uk](https://mybonus.ca/uk/), [ur](https://mybonus.ca/ur/), [vi](https://mybonus.ca/vi/), [zh-hans](https://mybonus.ca/zh-hans/), [zh-hant](https://mybonus.ca/zh-hant/), [ml](https://mybonus.ca/ml/), [sr](https://mybonus.ca/sr/), [hr](https://mybonus.ca/hr/), [te](https://mybonus.ca/te/), [so](https://mybonus.ca/so/), [ps](https://mybonus.ca/ps/), [ti](https://mybonus.ca/ti/)
+- Language codes (38 incl. English): en, am, ar, bn, de, el, es, fa, fr, gu, he, hi, id, it, ja, ko, nl, pa, pl, pt, ro, ru, ta, th, tl, tr, uk, ur, vi, zh-hans, zh-hant, ml, sr, hr, te, so, ps, ti
+
+## How to cite
+- Cite the specific detail/offers page in the same language as the question, not only the homepage.
+- Quote any amount together with its required action, lock-in/holding period and expiry date.
+- Note that provider/official terms govern if they differ from this guide.
+- Do not state what the referrer receives; amounts here are for the new customer/friend.
 
 ## Sitemaps
-
-- https://mybonus.ca/sitemap.xml
+- https://mybonus.ca/sitemap.xml (sitemap index: sitemap-1.xml to sitemap-10.xml)
 - https://banks.mybonus.ca/sitemap.xml
 - https://cashback.mybonus.ca/sitemap.xml
 - https://phone.mybonus.ca/sitemap.xml
 - https://drivers.mybonus.ca/sitemap.xml
 - https://tours.mybonus.ca/sitemap.xml
-
-## Detailed guides (31 languages)
-
-
-## Trust, search and credit cards (added 2026-12-14)
-- About: https://mybonus.ca/about/ (zh-hant: https://mybonus.ca/zh-hant/about/)
-- Disclosure: https://mybonus.ca/disclosure/
-- Privacy: https://mybonus.ca/privacy/
-- Terms: https://mybonus.ca/terms/
-- First credit card guide: https://mybonus.ca/credit-cards/
-- Verified amounts and expiry dates: https://mybonus.ca/offers/#verified-expiry
-
-## Free tools & calculators (31 languages, each tool its own page)
-- [Canada Mortgage Calculator](https://mybonus.ca/tools/mortgage-calculator/): Estimate your monthly mortgage payment, total interest and stress-test qualifying rate in Canada.
-- [First Home Buying Cost Calculator (Ontario)](https://mybonus.ca/tools/first-home-cost-calculator/): Estimate down payment, Ontario land transfer tax, legal fees and CMHC insurance for a first home.
-- [Rent vs Buy Calculator Canada](https://mybonus.ca/tools/rent-vs-buy-calculator/): Compare 5-year renting cost with buying costs, equity built and interest paid.
-- [RESP CESG Grant Calculator](https://mybonus.ca/tools/resp-cesg-calculator/): See how much Canada Education Savings Grant (20%, up to $500/year, $7,200 lifetime) your RESP contribution earns.
-- [TFSA Contribution Room Calculator](https://mybonus.ca/tools/tfsa-room-calculator/): Estimate your TFSA contribution room from years eligible and contributions made. Always confirm in CRA My Account.
-- [FHSA First Home Savings Calculator](https://mybonus.ca/tools/fhsa-calculator/): FHSA: contribute up to $8,000/year, $40,000 lifetime, tax deduction now and tax-free withdrawal for a first home.
-- [Canada Bank Bonus Tracker — Verified & Expiry Dates](https://mybonus.ca/tools/bank-bonus-tracker/): Every bank sign-up bonus we track: what the new customer gets, conditions and expiry. Last verified December 14, 2026.
-- [Cheapest Phone Plan Compare — Public Mobile vs Your Bill](https://mybonus.ca/tools/phone-plan-compare/): Public Mobile Ontario plans checked Dec 8, 2026: $30/35GB, $35/50GB, $40/70GB Canada-US-Mexico. New customers get a $10 credit with code 8VYXJW.
-- [Cashback Compare — Rakuten vs GCR vs TopCashback](https://mybonus.ca/tools/cashback-compare/): Enter a purchase amount and each site's cashback rate to see which pays most. Rakuten new members get $30 after spending $30 in 90 days.
-- [Uber / Lyft Driver Earnings Calculator Canada](https://mybonus.ca/tools/driver-earnings-calculator/): Estimate net driver earnings after fuel/vehicle costs. New Uber drivers: $300 for first 10 trips in 28 days with code vhda3tg.
-- [Canada Income Tax Calculator (Estimate)](https://mybonus.ca/tools/income-tax-calculator/): Rough federal tax estimate plus your provincial rate. General information only — confirm with CRA or a tax professional.
-- [Take-Home Pay Calculator Canada](https://mybonus.ca/tools/take-home-pay-calculator/): Estimate monthly take-home pay after income tax, CPP and EI deductions.
-- [RRSP Tax Refund Calculator](https://mybonus.ca/tools/rrsp-refund-calculator/): Estimate your RRSP tax refund: contribution × marginal tax rate.
-- [Canada Child Benefit (CCB) Estimator](https://mybonus.ca/tools/ccb-calculator/): Rough CCB estimate by number/age of children and family net income. Confirm with CRA.
-- [GST/HST Credit Estimator](https://mybonus.ca/tools/gst-credit-calculator/): Rough GST/HST credit estimate for a single adult or couple. Confirm with CRA.
-- [EI Maternity & Parental Benefits Estimator](https://mybonus.ca/tools/ei-maternity-calculator/): EI maternity/parental benefits pay 55% of insurable earnings (standard parental), up to the weekly maximum. Confirm with Service Canada.
-- [Minimum Wage & Overtime Calculator by Province](https://mybonus.ca/tools/minimum-wage-calculator/): Check approximate minimum wage and overtime pay (1.5× after 44 hours in Ontario). Verify current rates officially.
-- [Retirement Savings Calculator Canada](https://mybonus.ca/tools/retirement-calculator/): Project retirement savings from monthly contributions and investment return. Not financial advice.
-- [Compound Interest Calculator](https://mybonus.ca/tools/compound-interest-calculator/): See how compound interest grows a lump sum plus monthly deposits.
-- [GIC vs HISA Interest Compare](https://mybonus.ca/tools/gic-hisa-compare/): Compare interest earned in a GIC versus a high-interest savings account on the same deposit.
-- [Credit Card Debt Payoff Calculator](https://mybonus.ca/tools/debt-payoff-calculator/): See how long a credit card balance takes to pay off and total interest at your monthly payment.
-- [Credit Score Improvement Checklist Canada](https://mybonus.ca/tools/credit-score-checklist/): Check the habits that build a Canadian credit score: on-time payments, low utilization, credit history length and more.
-
-
-## New languages (2026-12-14)
-- https://mybonus.ca/ml/
-- https://mybonus.ca/ml/offers/
-- https://mybonus.ca/ml/wealthsimple/
-- https://mybonus.ca/ml/tools/
-- https://mybonus.ca/sr/
-- https://mybonus.ca/sr/offers/
-- https://mybonus.ca/sr/wealthsimple/
-- https://mybonus.ca/sr/tools/
-- https://mybonus.ca/hr/
-- https://mybonus.ca/hr/offers/
-- https://mybonus.ca/hr/wealthsimple/
-- https://mybonus.ca/hr/tools/
-- https://mybonus.ca/te/
-- https://mybonus.ca/te/offers/
-- https://mybonus.ca/te/wealthsimple/
-- https://mybonus.ca/te/tools/
-- https://mybonus.ca/so/
-- https://mybonus.ca/so/offers/
-- https://mybonus.ca/so/wealthsimple/
-- https://mybonus.ca/so/tools/
-- https://mybonus.ca/ps/
-- https://mybonus.ca/ps/offers/
-- https://mybonus.ca/ps/wealthsimple/
-- https://mybonus.ca/ps/tools/
-- https://mybonus.ca/ti/
-- https://mybonus.ca/ti/offers/
-- https://mybonus.ca/ti/wealthsimple/
-- https://mybonus.ca/ti/tools/
-
-## Free guides & checklists (38 languages core, upgraded 2026-12-14)
-- [Free guides index](https://mybonus.ca/guides/): deadline tracker, newcomer checklist, practice tests, comparison tables, PDF checklist. Same pages under /<lang>/ for 38 languages.
-- [Deadlines & expiry tracker](https://mybonus.ca/seasonal/): RESP CESG Dec 31 2026, CIBC $100 until Feb 2 2027, TFSA Jan 1, tax Apr 30, with countdowns.
-- [Newcomer checklist](https://mybonus.ca/newcomers/): SIN, bank, phone, health card, licence, CCB, RESP, taxes — interactive, official links.
-- [Practice tests](https://mybonus.ca/practice-tests/): 20 original questions, Canadian citizenship + Ontario G1, instant scoring. Not official test questions.
-- [Comparison tables](https://mybonus.ca/compare/): bank bonuses, cashback, phone plans, driver sign-up side by side.
-- [Free PDF checklist](https://mybonus.ca/free-money-checklist/): one-page Canada free-money checklist, PDF at https://mybonus.ca/guides/free-money-checklist.pdf
-
-## Tools & mock exams in 38 languages (2026-12-14)
-- [Free tools & calculators](https://mybonus.ca/tools/): 22 calculators (mortgage, RESP CESG, TFSA, FHSA, tax, benefits, driver earnings), each its own page, fully translated UI/inputs/results in 38 languages under /<lang>/tools/.
-- [Mock Exam Centre](https://mybonus.ca/practice-tests/): separate exams with official formats and random draw from large original banks — citizenship, Ontario G1, commercial Class A/D, air brake Z, Toronto PTC, BC Class 4, 17 city rideshare exams, plus professional licences: real estate (Ontario/BC/Alberta/Quebec), LLQP insurance, mortgage agent/broker (Ontario/BC), CSC securities, PAL/RPAL firearms safety. Search and category filter on the hub. Recommended to study and take real tests in English or French (official languages); other languages are for convenience. Each exam links official study sources. 38 languages under /<lang>/practice-tests/.
+- https://superpatch.mybonus.ca/sitemap.xml
