@@ -8,6 +8,117 @@ const MB_LABELS = {"en": ["Free calculators & tools", "Bonuses & offers", "Free 
 // site link them to https://mybonus.ca/<lang>/ (or the same core page).
 const MB_LANG_NAMES = {"en":"English","am":"አማርኛ","ar":"العربية","bn":"বাংলা","de":"Deutsch","el":"Ελληνικά","es":"Español","fa":"فارسی","fr":"Français","gu":"ગુજરાતી","he":"עברית","hi":"हिन्दी","id":"Bahasa Indonesia","it":"Italiano","ja":"日本語","ko":"한국어","nl":"Nederlands","pa":"ਪੰਜਾਬੀ","pl":"Polski","pt":"Português","ro":"Română","ru":"Русский","ta":"தமிழ்","th":"ไทย","tl":"Tagalog","tr":"Türkçe","uk":"Українська","ur":"اردو","vi":"Tiếng Việt","zh-hans":"简体中文","zh-hant":"繁體中文","ml":"മലയാളം","sr":"Српски","hr":"Hrvatski","te":"తెలుగు","so":"Soomaali","ps":"پښتو","ti":"ትግርኛ"};
 const MB_NEW_LANGS = ["ml","sr","hr","te","so","ps","ti"];
+// Audit fix 2026-12-14: soft-404, hreflang, language menu, schema, hub count,
+// TFSA static table, tools search, official sources, professional cross-links, joinbar.
+const MB_AUDIT_LANGS38 = ["en","am","ar","bn","de","el","es","fa","fr","gu","he","hi","id","it","ja","ko","ml","nl","pa","pl","ps","pt","ro","ru","so","sr","hr","ta","te","th","ti","tl","tr","uk","ur","vi","zh-hans","zh-hant"];
+const MB_AUDIT_NEW7 = ["ml","sr","hr","te","so","ps","ti"];
+const MB_AUDIT_PRO = ["real-estate-ontario","real-estate-bc","real-estate-alberta","real-estate-quebec","llqp-insurance","mortgage-agent-ontario","mortgage-broker-bc","csc-securities","pal-firearms-safety","rpal-restricted-firearms"];
+function mbAudit(url, html) {
+  const host = url.hostname.replace(/^www\./, "");
+  const isMain = host === "mybonus.ca";
+  const parts = url.pathname.split("/").filter(Boolean);
+  let lang = "en", rest = parts;
+  if (MB_AUDIT_LANGS38.includes(parts[0])) { lang = parts[0]; rest = parts.slice(1); }
+  const restPath = "/" + (rest.length ? rest.join("/") + "/" : "");
+  const langs = isMain ? MB_AUDIT_LANGS38 : MB_AUDIT_LANGS38.filter(c => !MB_AUDIT_NEW7.includes(c));
+  const langHref = (code) => "https://" + host + (code === "en" ? "" : "/" + code) + restPath;
+  // soft 404: canonical path mismatch (exempt meta-refresh stubs)
+  const can = html.match(/<link rel="canonical" href="([^"]+)"/);
+  if (can && !/http-equiv="refresh"/i.test(html)) {
+    try {
+      const cp = new URL(can[1]).pathname.replace(/\/?$/, "/");
+      const rp = url.pathname.replace(/\/?$/, "/");
+      if (cp !== rp) return null;
+    } catch (e) {}
+  }
+  // professional exam hreflang pointed at citizenship
+  if (rest[0] === "practice-tests" && MB_AUDIT_PRO.includes(rest[1])) {
+    html = html.replace(/(<link rel="alternate" hreflang="[^"]+" href="https:\/\/mybonus\.ca\/(?:[a-z-]+\/)?practice-tests\/)citizenship(\/">)/g, "$1" + rest[1] + "$2");
+    if (!html.includes("data-mb-pro-links")) {
+      const links = MB_AUDIT_PRO.filter(s => s !== rest[1]).map(s =>
+        `<a class="btn btn2" href="https://mybonus.ca${lang === "en" ? "" : "/" + lang}/practice-tests/${s}/">${s.replace(/-/g, " ")} →</a>`).join("");
+      html = html.replace("</main>", `<div data-mb-pro-links><h2>Professional licences</h2>${links}</div></main>`);
+    }
+  }
+  // vape/travel: drop hreflang to non-existent new-7 pages
+  if (host === "vape.mybonus.ca" || host === "travel.mybonus.ca") {
+    html = html.replace(/<link rel="alternate" hreflang="(ml|sr|hr|te|so|ps|ti)"[^>]*>/g, "");
+  }
+  // missing hreflang set
+  if (!/rel="alternate" hreflang=/.test(html) && !/http-equiv="refresh"/i.test(html)) {
+    const single = rest[0] === "articles" || rest[0] === "links";
+    const set = single ? ["en"] : langs;
+    const tags = set.map(c => `<link rel="alternate" hreflang="${c}" href="${langHref(c)}">`).join("")
+      + `<link rel="alternate" hreflang="x-default" href="${langHref("en")}">`;
+    html = html.replace("</head>", tags + "</head>");
+  } else if (!/hreflang="x-default"/.test(html)) {
+    html = html.replace("</head>", `<link rel="alternate" hreflang="x-default" href="${langHref("en")}">` + "</head>");
+  }
+  // missing canonical (articles etc.)
+  if (!can && !/http-equiv="refresh"/i.test(html)) {
+    html = html.replace("</head>", `<link rel="canonical" href="https://${host}${url.pathname}">` + "</head>");
+  }
+  // language menu: rewrite option values to same page in that language
+  const name2code = {};
+  for (const [c, n] of Object.entries(MB_LANG_NAMES)) name2code[n] = c;
+  html = html.replace(/<select[^>]*(?:langpick|aria-label="Language")[^>]*>[\s\S]*?<\/select>/g, (sel) =>
+    sel.replace(/<option value="[^"]*"([^>]*)>([^<]+)/g, (m, attrs, label) => {
+      const code = name2code[label.trim()];
+      if (!code) return m;
+      let href;
+      if (!isMain && MB_AUDIT_NEW7.includes(code)) href = "https://mybonus.ca/" + code + "/";
+      else href = langHref(code);
+      const selAttr = code === lang ? " selected" : "";
+      return `<option value="${href}"${selAttr}>${label}`;
+    }));
+  // hub stale bank total
+  html = html.replace(/1487-question/g, "2552-question").replace(/1,487/g, "2,552");
+  // tools official sources (were own-site)
+  const official = {
+    "bank-bonus-tracker": "https://www.canada.ca/en/financial-consumer-agency/services/banking/bank-accounts.html",
+    "phone-plan-compare": "https://www.publicmobile.ca/en/get-help/articles/overview-of-plans",
+    "cashback-compare": "https://www.rakuten.ca/",
+    "driver-earnings-calculator": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/taxi-ride-sharing-drivers.html"
+  };
+  if (rest[0] === "tools" && official[rest[1]]) {
+    html = html.replace(/https:\/\/(mybonus\.ca\/offers\/|phone\.mybonus\.ca\/|cashback\.mybonus\.ca\/|drivers\.mybonus\.ca\/)/g, official[rest[1]]);
+  }
+  // TFSA crawlable static table
+  if (rest[0] === "tools" && rest[1] === "tfsa-room-calculator" && !html.includes("data-mb-tfsa-table")) {
+    const rows = [[2009,5000],[2010,5000],[2011,5000],[2012,5000],[2013,5500],[2014,5500],[2015,10000],[2016,5500],[2017,5500],[2018,5500],[2019,6000],[2020,6000],[2021,6000],[2022,6000],[2023,6500],[2024,7000],[2025,7000],[2026,7000],[2027,7500]];
+    let cum = 0;
+    const trs = rows.map(([y, v]) => { cum += v; return `<tr><td>${y}</td><td>$${v.toLocaleString("en-CA")}</td><td>$${cum.toLocaleString("en-CA")}</td></tr>`; }).join("");
+    const tbl = `<div data-mb-tfsa-table><h2>TFSA dollar limits by year (CRA published)</h2><table><tr><th>Year</th><th>Annual limit</th><th>Cumulative</th></tr>${trs}</table><p>2027 limit $7,500 announced by CRA on December 1, 2026. Cumulative 2009–2026: $109,000; including 2027: $116,500. Source: <a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/whats-new.html" rel="noopener" target="_blank">CRA</a>.</p></div>`;
+    html = html.replace("</main>", tbl + "</main>");
+  }
+  // tools hub search + category filter
+  if (rest[0] === "tools" && rest.length === 1 && !html.includes("data-mb-toolsearch")) {
+    const box = `<div data-mb-toolsearch style="margin:16px 0"><input id="mb-tool-q" type="search" placeholder="Search tools…" style="width:100%;padding:14px;font-size:1.1rem;border:2px solid #9FB3C8;border-radius:10px"><div style="margin-top:10px">${["all","home","invest","bank","phone","driver","tax","money"].map(c => `<button type="button" class="opt" style="display:inline-block;width:auto" onclick="mbToolFilter('${c}')">${c}</button>`).join(" ")}</div></div>`
+      + `<script>function mbToolFilter(c){document.querySelectorAll('main .card,main li').forEach(function(e){var a=e.querySelector('a');if(!a||!/\\/tools\\//.test(a.href))return;e.style.display=(c==='all'||e.textContent.toLowerCase().includes(c))?'':'none'})}document.addEventListener('DOMContentLoaded',function(){var i=document.getElementById('mb-tool-q');if(i)i.addEventListener('input',function(){var q=i.value.toLowerCase();document.querySelectorAll('main .card,main li').forEach(function(e){var a=e.querySelector('a');if(!a||!/\\/tools\\//.test(a.href))return;e.style.display=e.textContent.toLowerCase().includes(q)?'':'none'})})});</script>`;
+    html = html.replace(/(<h1[^>]*>[\s\S]*?<\/h1>)/, "$1" + box);
+  }
+  // FAQPage schema for EN/zh pages missing it; WebPage schema for articles/links/zh-offers
+  const title = (html.match(/<title>([^<]+)<\/title>/) || [])[1] || "MyBonus.ca";
+  if (!html.includes("FAQPage") && (lang === "en" || lang === "zh-hant") && !/http-equiv="refresh"/i.test(html)) {
+    const zh = lang === "zh-hant";
+    const qa = zh
+      ? [["MyBonus.ca 收費嗎？", "不收費。指南免費，頁面含推薦／聯盟連結並已披露，資格與發放以服務商官方條款為準。"], ["優惠條款會變嗎？", "會。申請前請在服務商官方頁確認現行條款與到期日。"]]
+      : [["Does MyBonus.ca charge anything?", "No. The guides are free. Pages contain referral/affiliate links, disclosed on-page, and the provider's official terms govern eligibility and payout."], ["Can offer terms change?", "Yes. Confirm the current terms and expiry date on the provider's official page before applying."]];
+    const schema = { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa.map(([q, a]) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } })) };
+    html = html.replace("</head>", `<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`);
+  }
+  if (!html.includes('"WebPage"') && !html.includes('"@type": "WebPage"') && !/http-equiv="refresh"/i.test(html)) {
+    const schema = { "@context": "https://schema.org", "@type": "WebPage", "name": title, "url": "https://" + host + url.pathname, "inLanguage": lang, "isPartOf": { "@type": "WebSite", "name": "MyBonus.ca", "url": "https://mybonus.ca/" } };
+    html = html.replace("</head>", `<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`);
+  }
+  // joinbar (channels) on sites missing it
+  if (!html.includes("whatsapp.com/channel") && host !== "vape.mybonus.ca" && host !== "travel.mybonus.ca") {
+    const bar = `<div data-mb-joinbar style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0"><a href="https://whatsapp.com/channel/0029VbERJ55CMY0NPFo7rQ3A" style="background:#146B3A;color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none">WhatsApp Channel</a><a href="https://t.me/MyBonusCA" style="background:#0B2A4A;color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none">Telegram</a></div>`;
+    html = html.replace("</main>", bar + "</main>");
+  }
+  return html;
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   if (url.hostname === "mybonus-ca.pages.dev") {
@@ -97,7 +208,7 @@ export async function onRequest(context) {
     + `</select></label>`;
   let hasLangMenu = false;
   let headerDone = false;
-  return new HTMLRewriter()
+  const mbTransformed = new HTMLRewriter()
     .on("select", { element(el) {
       const cls = el.getAttribute("class") || "";
       const aria = el.getAttribute("aria-label") || "";
@@ -117,4 +228,13 @@ export async function onRequest(context) {
     } })
     .on("body", { element(el) { el.prepend('<style data-mb-contrast>body a.btn,body .btn,body button.calc,body button.act,body .btn2,body .actions a,body a[style*="color:#fff" i],body a[style*="color: #fff" i],body a[style*="background:#0B6B4F" i],body a[style*="background: #0B6B4F" i],body a[style*="background:#146B3A" i],body a[style*="background:#B3001B" i],body a[style*="background:#7A0013" i],body a[style*="background:#0B2A4A" i]{color:#ffffff !important;-webkit-text-fill-color:#ffffff !important}body a[style*="background:#fff" i],body a[style*="background: #fff" i],body a[style*="background:#ffffff" i]{color:#7A0013 !important;-webkit-text-fill-color:#7A0013 !important}body a[style*="background:#FFD23F" i]{color:#1A1A1A !important;-webkit-text-fill-color:#1A1A1A !important}</style>' + topNav + quick, { html: true }); el.append(pill + examBtn, { html: true }); } })
     .transform(res);
+  let mbHtml = await mbTransformed.text();
+  const mbAudited = mbAudit(url, mbHtml);
+  if (mbAudited === null) {
+    return new Response("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex\"><title>404 — Page not found | MyBonus.ca</title></head><body style=\"font-family:system-ui,sans-serif;max-width:640px;margin:60px auto;padding:20px\"><h1>404 — Page not found</h1><p>This page does not exist. <a href=\"https://mybonus.ca/\">Go to MyBonus.ca</a></p></body></html>", { status: 404, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex" } });
+  }
+  const mbHeaders = new Headers(mbTransformed.headers);
+  mbHeaders.delete("content-length");
+  if (/\/(search)\/$/.test(url.pathname)) mbHeaders.set("x-robots-tag", "noindex, follow");
+  return new Response(mbAudited, { status: mbTransformed.status, headers: mbHeaders });
 }
