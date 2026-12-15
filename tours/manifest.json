@@ -1,0 +1,29 @@
+{
+ "name": "MyBonus Tours",
+ "short_name": "Tours",
+ "start_url": "/tours/",
+ "scope": "/tours/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#014c2e",
+ "icons": [
+  {
+   "src": "/tours/icon-192.svg",
+   "sizes": "192x192",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
+  {
+   "src": "/tours/icon-512.svg",
+   "sizes": "512x512",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
+  {
+   "src": "/tours/icon-512.svg",
+   "sizes": "512x512",
+   "type": "image/svg+xml",
+   "purpose": "maskable"
+  }
+ ]
+}
