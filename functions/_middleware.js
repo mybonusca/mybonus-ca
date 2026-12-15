@@ -387,6 +387,17 @@ function mbContactPage(lang){
   return `<!DOCTYPE html><html lang="${lang}"${rtl}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${mbEsc(pc.contact_title)}</title><meta name="description" content="${mbEsc(pc.contact_desc)}"><meta name="robots" content="index,follow"><link rel="canonical" href="https://mybonus.ca${pre}/contact/">${hre}<meta property="og:title" content="${mbEsc(pc.contact_title)}"><meta property="og:description" content="${mbEsc(pc.contact_desc)}"><meta property="og:url" content="https://mybonus.ca${pre}/contact/"><script type="application/ld+json">${schema.replace(/</g,"\\u003c")}<\/script><script type="application/ld+json">${ffaq.replace(/</g,"\\u003c")}<\/script><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 18px;line-height:1.65;color:#1a1a1a;background:#fff}a{color:#0b57d0}.btn{display:inline-block;background:#137333;color:#fff;padding:14px 22px;border-radius:10px;font-weight:700;text-decoration:none}nav a{margin-right:14px;font-weight:600}footer{margin-top:40px;border-top:1px solid #ccc;padding-top:16px;font-size:14px}</style></head><body><nav><a href="https://mybonus.ca${pre}/">MyBonus.ca</a><a href="https://mybonus.ca${pre}/tools/">Tools</a><a href="https://mybonus.ca${pre}/practice-tests/">Practice Tests</a><a href="https://mybonus.ca${pre}/offers/">Offers</a></nav><main><h1>${mbEsc(pc.contact_h1)}</h1><p>${mbEsc(pc.contact_intro)}</p><p><a class="btn" href="mailto:mybonuscanada@gmail.com">${mbEsc(pc.contact_email_label)}: mybonuscanada@gmail.com</a></p><p>${mbEsc(pc.contact_location)}</p><p>${mbEsc(pc.contact_topics)}</p><p><strong>${mbEsc(pc.contact_warning)}</strong></p>${faq}</main><footer><p>${langLinks}</p><p><a href="https://mybonus.ca${pre}/about/">About</a> · <a href="https://mybonus.ca${pre}/privacy/">${mbEsc(pc.privacy_h)}</a> · <a href="https://mybonus.ca${pre}/terms/">Terms</a> · <a href="https://mybonus.ca${pre}/disclosure/">Disclosure</a></p></footer></body></html>`;
 }
 
+
+// AdSense 2026-12-15: code ONLY on tools + practice-tests pages (all languages).
+// Never homepage/offers/other pages. Vape is a separate site, untouched.
+function mbAdCode(url,html){
+  if(html.includes("ca-pub-9101924720843414"))return html;
+  if(!/^\/(?:[a-z]{2}(?:-[a-z]+)?\/)?(?:tools|practice-tests)(?:\/|$)/.test(url.pathname))return html;
+  const tag='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9101924720843414" crossorigin="anonymous"></script>';
+  if(html.includes("</head>"))return html.replace("</head>",tag+"</head>");
+  return tag+html;
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   { const cm=url.pathname.match(/^\/(?:([a-z-]+)\/)?contact\/$/); if(cm&&(url.hostname==="mybonus.ca"||url.hostname==="www.mybonus.ca")&&(!cm[1]||MB_ADS.langs.includes(cm[1]))) return new Response(mbContactPage(cm[1]||"en"),{headers:{"content-type":"text/html; charset=utf-8"}}); }
@@ -519,5 +530,5 @@ export async function onRequest(context) {
   const mbHeaders = new Headers(mbTransformed.headers);
   mbHeaders.delete("content-length");
   if (/\/(search)\/$/.test(url.pathname)) mbHeaders.set("x-robots-tag", "noindex, follow");
-  return new Response(mbSeo(url, mbAdsense(url, mbAudited)), { status: mbTransformed.status, headers: mbHeaders });
+  return new Response(mbAdCode(url, mbSeo(url, mbAdsense(url, mbAudited))), { status: mbTransformed.status, headers: mbHeaders });
 }
