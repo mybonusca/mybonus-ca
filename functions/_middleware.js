@@ -413,8 +413,14 @@ function mbEnOrig(url,html){
     return html.replace(/"count":"[^"]*"/g,function(s){return s.replace("34","39");});
   }
   if(!/^\/(?:[a-z]{2}(?:-[a-z]+)?\/)?practice-tests\/[a-z0-9-]+\/?$/.test(url.pathname))return html;
-  if(html.includes("mb-en-orig.js"))return html;
-  const tag='<script src="/mb-en-orig.js" defer></script>';
+  let tag=html.includes("mb-en-orig.js")?'':'<script src="/mb-en-orig.js" defer></script>';
+  const mbNurse=url.pathname.match(/^\/(?:([a-z]{2}(?:-[a-z]+)?)\/)?practice-tests\/(nclex-rn|rex-pn|cpnre|cnple-nurse-practitioner|rpnce-psychiatric-nursing)\/?$/);
+  if(mbNurse&&!html.includes("nclex-rn-prep-course")){
+    const mbLang=mbNurse[1]||"en";const mbLabels={"en": "Get the course — 30 extra days", "am": "ኮርሱን ያግኙ — 30 ተጨማሪ ቀናት", "ar": "الحصول على الدورة - ٣٠ يوما إضافيا", "bn": " কোর্সটা নিয়ে যান — ৩০ দিন", "de": "Holen Sie sich den Kurs - 30 zusätzliche Tage", "el": " Πάρτε το μάθημα — 30 επιπλέον ημέρες", "es": "Obtener el curso - 30 días extra", "fa": "دوره را دریافت کنید – 30 روز اضافی", "fr": " Obtenez le cours — 30 jours supplémentaires", "gu": "કોર્સ મેળવો — 30 વધારાના દિવસો", "he": "קבל את הקורס - 30 ימים נוספים", "hi": "पाठ्यक्रम प्राप्त करें - 30 अतिरिक्त दिन", "id": "Ambil kursus - 30 hari tambahan", "it": "Ottenere il corso — 30 giorni extra", "ja": "コースをゲット — 30 日間", "ko": "코스를 얻으십시오. 30 추가 일", "ml": "കോഴ്‌സ് നേടൂ — 30 അധിക ദിവസങ്ങൾ", "nl": "Krijg de cursus . 30 extra dagen", "pa": "ਕੋਰਸ ਪ੍ਰਾਪਤ ਕਰੋ — 30 ਵਾਧੂ ਦਿਨ", "pl": "Kurs - 30 dni dodatkowych", "pt": " Obtenha o curso — 30 dias extras", "ro": " Ia cursul ", "ru": "Получить курс - 30 дополнительных дней", "sr": "Nabavite kurs — 30 dodatnih dana", "hr": "Nabavite tečaj — 30 dodatnih dana", "ta": "பாடநெறியைப் பெறுங்கள் — 30 கூடுதல் நாட்கள்", "te": "కోర్సును పొందండి — 30 అదనపు రోజులు", "th": " เข้า เรียน ใน ชั้น เรียน — 30 วัน", "tl": "Kumuha ng kurso — 30 ekstrang araw", "tr": "Ders alın – 30 ekstra gün", "uk": "Отримай курс — 30 додаткових днів", "ur": " کورس کریں — ۳۰ اضافی دن", "vi": " Hãy đi học thêm 30 ngày", "so": "Hel koorsada — 30 maalmood oo dheeraad ah", "ps": "کورس ترلاسه کړئ — ۳۰ اضافي ورځې", "ti": "ኮርሱ ረኸብ — 30 ተወሳኺ መዓልታት", "zh-hans": "获得课程——30天额外时间", "zh-hant": "前往課程 — 多送 30 天"};
+    const mbHref="https://mybonus.ca"+(mbLang==="en"?"":"/"+mbLang)+"/nclex-rn-prep-course/";
+    tag+='<div style="max-width:860px;margin:24px auto;padding:0 16px"><a href="'+mbHref+'" style="display:block;background:#0a7a42;color:#fff;text-decoration:none;font-weight:800;font-size:19px;text-align:center;padding:18px;border-radius:16px">'+(mbLabels[mbLang]||mbLabels.en)+' \u2192</a></div>';
+  }
+  if(!tag)return html;
   if(html.includes("</body>"))return html.replace("</body>",tag+"</body>");
   return html+tag;
 }
