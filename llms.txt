@@ -2,7 +2,7 @@
 
 > Canadian sign-up bonuses, cashback, phone plans, driver guides, free calculators and practice tests in 38 languages. Referral/affiliate links are disclosed on-page; friend-benefit amounts and eligibility are governed by each provider's official terms. Sitemap: https://mybonus.ca/sitemap.xml
 
-## All pages (2669)
+## All pages (2707)
 - https://mybonus.ca/
 - https://mybonus.ca/wealthsimple/
 - https://mybonus.ca/am/
@@ -2672,3 +2672,41 @@
 - https://mybonus.ca/so/credit-cards/
 - https://mybonus.ca/ps/credit-cards/
 - https://mybonus.ca/ti/credit-cards/
+- https://mybonus.ca/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/am/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/ar/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/bn/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/de/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/el/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/es/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/fa/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/fr/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/gu/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/he/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/hi/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/id/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/it/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/ja/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/ko/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/nl/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/pa/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/pl/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/pt/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/ro/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/ru/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/ta/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/th/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/tl/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/tr/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/uk/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/ur/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/vi/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/zh-hans/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/zh-hant/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/ml/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/sr/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/hr/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/te/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/so/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/ps/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/ti/practice-tests/bcin-small-buildings-ontario/
