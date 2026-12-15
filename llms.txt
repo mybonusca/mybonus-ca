@@ -2,7 +2,7 @@
 
 > Canadian sign-up bonuses, cashback, phone plans, driver guides, free calculators and practice tests in 38 languages. Referral/affiliate links are disclosed on-page; friend-benefit amounts and eligibility are governed by each provider's official terms. Sitemap: https://mybonus.ca/sitemap.xml
 
-## All pages (2744)
+## All pages (2782)
 - https://mybonus.ca/
 - https://mybonus.ca/wealthsimple/
 - https://mybonus.ca/am/
@@ -2747,3 +2747,41 @@
 - https://mybonus.ca/ti/links/
 - https://mybonus.ca/zh-hans/links/
 - https://mybonus.ca/zh-hant/links/
+- https://mybonus.ca/tools/currency-converter/
+- https://mybonus.ca/am/tools/currency-converter/
+- https://mybonus.ca/ar/tools/currency-converter/
+- https://mybonus.ca/bn/tools/currency-converter/
+- https://mybonus.ca/de/tools/currency-converter/
+- https://mybonus.ca/el/tools/currency-converter/
+- https://mybonus.ca/es/tools/currency-converter/
+- https://mybonus.ca/fa/tools/currency-converter/
+- https://mybonus.ca/fr/tools/currency-converter/
+- https://mybonus.ca/gu/tools/currency-converter/
+- https://mybonus.ca/he/tools/currency-converter/
+- https://mybonus.ca/hi/tools/currency-converter/
+- https://mybonus.ca/id/tools/currency-converter/
+- https://mybonus.ca/it/tools/currency-converter/
+- https://mybonus.ca/ja/tools/currency-converter/
+- https://mybonus.ca/ko/tools/currency-converter/
+- https://mybonus.ca/nl/tools/currency-converter/
+- https://mybonus.ca/pa/tools/currency-converter/
+- https://mybonus.ca/pl/tools/currency-converter/
+- https://mybonus.ca/pt/tools/currency-converter/
+- https://mybonus.ca/ro/tools/currency-converter/
+- https://mybonus.ca/ru/tools/currency-converter/
+- https://mybonus.ca/ta/tools/currency-converter/
+- https://mybonus.ca/th/tools/currency-converter/
+- https://mybonus.ca/tl/tools/currency-converter/
+- https://mybonus.ca/tr/tools/currency-converter/
+- https://mybonus.ca/uk/tools/currency-converter/
+- https://mybonus.ca/ur/tools/currency-converter/
+- https://mybonus.ca/vi/tools/currency-converter/
+- https://mybonus.ca/zh-hans/tools/currency-converter/
+- https://mybonus.ca/zh-hant/tools/currency-converter/
+- https://mybonus.ca/ml/tools/currency-converter/
+- https://mybonus.ca/sr/tools/currency-converter/
+- https://mybonus.ca/hr/tools/currency-converter/
+- https://mybonus.ca/te/tools/currency-converter/
+- https://mybonus.ca/so/tools/currency-converter/
+- https://mybonus.ca/ps/tools/currency-converter/
+- https://mybonus.ca/ti/tools/currency-converter/
