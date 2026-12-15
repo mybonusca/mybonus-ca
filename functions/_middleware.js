@@ -388,9 +388,16 @@ function mbContactPage(lang){
 }
 
 
-// AdSense 2026-12-15: code ONLY on tools + practice-tests pages (all languages).
-// Never homepage/offers/other pages. Vape is a separate site, untouched.
+// AdSense 2026-12-15: ads script ONLY on tools + practice-tests pages (all languages).
+// Homepage (root + language homepages): verification meta ONLY, no ads script.
+// Never offers/other pages. Vape is a separate site, untouched.
 function mbAdCode(url,html){
+  if(/^\/(?:[a-z]{2}(?:-[a-z]+)?\/)?(?:index\.html)?$/.test(url.pathname)){
+    if(html.includes("google-adsense-account"))return html;
+    const meta='<meta name="google-adsense-account" content="ca-pub-9101924720843414">';
+    if(html.includes("</head>"))return html.replace("</head>",meta+"</head>");
+    return meta+html;
+  }
   if(html.includes("ca-pub-9101924720843414"))return html;
   if(!/^\/(?:[a-z]{2}(?:-[a-z]+)?\/)?(?:tools|practice-tests)(?:\/|$)/.test(url.pathname))return html;
   const tag='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9101924720843414" crossorigin="anonymous"></script>';
