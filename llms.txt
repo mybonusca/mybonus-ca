@@ -2,7 +2,7 @@
 
 > Canadian sign-up bonuses, cashback, phone plans, driver guides, free calculators and practice tests in 38 languages. Referral/affiliate links are disclosed on-page; friend-benefit amounts and eligibility are governed by each provider's official terms. Sitemap: https://mybonus.ca/sitemap.xml
 
-## All pages (2707)
+## All pages (2744)
 - https://mybonus.ca/
 - https://mybonus.ca/wealthsimple/
 - https://mybonus.ca/am/
@@ -2710,3 +2710,40 @@
 - https://mybonus.ca/so/practice-tests/bcin-small-buildings-ontario/
 - https://mybonus.ca/ps/practice-tests/bcin-small-buildings-ontario/
 - https://mybonus.ca/ti/practice-tests/bcin-small-buildings-ontario/
+- https://mybonus.ca/am/links/
+- https://mybonus.ca/ar/links/
+- https://mybonus.ca/bn/links/
+- https://mybonus.ca/de/links/
+- https://mybonus.ca/el/links/
+- https://mybonus.ca/es/links/
+- https://mybonus.ca/fa/links/
+- https://mybonus.ca/fr/links/
+- https://mybonus.ca/gu/links/
+- https://mybonus.ca/he/links/
+- https://mybonus.ca/hi/links/
+- https://mybonus.ca/id/links/
+- https://mybonus.ca/it/links/
+- https://mybonus.ca/ja/links/
+- https://mybonus.ca/ko/links/
+- https://mybonus.ca/ml/links/
+- https://mybonus.ca/nl/links/
+- https://mybonus.ca/pa/links/
+- https://mybonus.ca/pl/links/
+- https://mybonus.ca/pt/links/
+- https://mybonus.ca/ro/links/
+- https://mybonus.ca/ru/links/
+- https://mybonus.ca/sr/links/
+- https://mybonus.ca/hr/links/
+- https://mybonus.ca/ta/links/
+- https://mybonus.ca/te/links/
+- https://mybonus.ca/th/links/
+- https://mybonus.ca/tl/links/
+- https://mybonus.ca/tr/links/
+- https://mybonus.ca/uk/links/
+- https://mybonus.ca/ur/links/
+- https://mybonus.ca/vi/links/
+- https://mybonus.ca/so/links/
+- https://mybonus.ca/ps/links/
+- https://mybonus.ca/ti/links/
+- https://mybonus.ca/zh-hans/links/
+- https://mybonus.ca/zh-hant/links/
