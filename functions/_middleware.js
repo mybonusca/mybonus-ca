@@ -115,6 +115,6 @@ export async function onRequest(context) {
       headerDone = true;
       el.onEndTag((end) => { if (!hasLangMenu) end.before(fullSelector, { html: true }); });
     } })
-    .on("body", { element(el) { el.prepend(topNav + quick, { html: true }); el.append(pill + examBtn, { html: true }); } })
+    .on("body", { element(el) { el.prepend('<style data-mb-contrast>a.btn,.btn,button.calc,button.act,.btn2{color:#ffffff !important;-webkit-text-fill-color:#ffffff !important}a.btn:visited{color:#ffffff !important;-webkit-text-fill-color:#ffffff !important}</style>' + topNav + quick, { html: true }); el.append(pill + examBtn, { html: true }); } })
     .transform(res);
 }
