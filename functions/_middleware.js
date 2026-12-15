@@ -412,7 +412,7 @@ function mbEnOrig(url,html){
   if(/^\/(?:[a-z]{2}(?:-[a-z]+)?\/)?practice-tests\/?$/.test(url.pathname)){
     return html.replace(/"count":"[^"]*"/g,function(s){return s.replace("34","39");});
   }
-  if(!/^\/[a-z]{2}(?:-[a-z]+)?\/practice-tests\/[a-z0-9-]+\/?$/.test(url.pathname))return html;
+  if(!/^\/(?:[a-z]{2}(?:-[a-z]+)?\/)?practice-tests\/[a-z0-9-]+\/?$/.test(url.pathname))return html;
   if(html.includes("mb-en-orig.js"))return html;
   const tag='<script src="/mb-en-orig.js" defer></script>';
   if(html.includes("</body>"))return html.replace("</body>",tag+"</body>");

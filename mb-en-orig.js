@@ -5,9 +5,38 @@
    English text comes from the English page of the same exam (same bank order). */
 (function(){
   if(window.__mbEnOrig) return; window.__mbEnOrig=1;
-  var m=location.pathname.match(/^\/([a-z]{2}(?:-[a-z]+)?)\/practice-tests\/([a-z0-9-]+)\/?$/);
+  var m=location.pathname.match(/^\/(?:([a-z]{2}(?:-[a-z]+)?)\/)?practice-tests\/([a-z0-9-]+)\/?$/);
   if(!m) return;
-  var lang=m[1], slug=m[2], enBank=null, idxByKey=null;
+  var lang=m[1]||'en', isEn=!m[1], slug=m[2], enBank=null, idxByKey=null;
+  /* Short version for long exams (>=60 questions): 25-question quick practice,
+     pass mark and timer scaled proportionally. Full length stays the default
+     official-format mock; short is labelled practice only. */
+  var origCFG=(typeof CFG!=='undefined')?{n:CFG.n,minutes:CFG.minutes,pass_n:CFG.pass_n,sections:CFG.sections}:null;
+  var isLong=!!(origCFG&&origCFG.n>=60&&!origCFG.sections);
+  var SHORT_N=25, shortMode=false;
+  try{ shortMode=isLong&&localStorage.getItem('mb-exam-length')==='short'; }catch(e){}
+  function applyLength(){
+    if(!isLong)return;
+    if(shortMode){
+      CFG.n=SHORT_N;
+      CFG.pass_n=Math.ceil(origCFG.pass_n*SHORT_N/origCFG.n);
+      CFG.minutes=origCFG.minutes>0?Math.ceil(origCFG.minutes*SHORT_N/origCFG.n):0;
+    }else{
+      CFG.n=origCFG.n; CFG.pass_n=origCFG.pass_n; CFG.minutes=origCFG.minutes;
+    }
+    document.querySelectorAll('.mb-len-full').forEach(function(b){
+      b.style.background=shortMode?'#ffffff':'#7A0013'; b.style.color=shortMode?'#7A0013':'#ffffff';
+      b.setAttribute('aria-pressed',shortMode?'false':'true');
+    });
+    document.querySelectorAll('.mb-len-short').forEach(function(b){
+      b.style.background=shortMode?'#7A0013':'#ffffff'; b.style.color=shortMode?'#ffffff':'#7A0013';
+      b.setAttribute('aria-pressed',shortMode?'true':'false');
+    });
+    var note=document.querySelector('.mb-len-note');
+    if(note)note.textContent=shortMode
+      ?('Short practice: '+SHORT_N+' questions, pass '+CFG.pass_n+'/'+SHORT_N+', '+CFG.minutes+' min. Official full length is '+origCFG.n+' questions.')
+      :('Full length: '+origCFG.n+' questions (official format). Short '+SHORT_N+'-question practice also available.');
+  }
   var showEn=true, showLocal=true;
   try{
     showEn=localStorage.getItem('mb-en-orig-show')!=='0';
@@ -135,20 +164,32 @@
       b.style.cssText='display:inline-block;padding:9px 16px;border:2px solid '+border+';border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;background:#fff';
       b.addEventListener('click',onClick); return b;
     }
-    wrapEl.appendChild(mk('mb-toggle-en','#0B2A4A',function(){
+    if(!isEn)wrapEl.appendChild(mk('mb-toggle-en','#0B2A4A',function(){
       if(showEn&&!showLocal)return; /* keep at least one language */
       showEn=!showEn;
       try{localStorage.setItem('mb-en-orig-show',showEn?'1':'0');}catch(e){}
       refresh();
     }));
-    wrapEl.appendChild(mk('mb-toggle-local','#146B3A',function(){
+    if(!isEn)wrapEl.appendChild(mk('mb-toggle-local','#146B3A',function(){
       if(showLocal&&!showEn)return;
       showLocal=!showLocal;
       try{localStorage.setItem('mb-local-show',showLocal?'1':'0');}catch(e){}
       refresh();
     }));
+    if(isLong){
+      var bf=mk('mb-len-full','#7A0013',function(){shortMode=false;try{localStorage.setItem('mb-exam-length','full');}catch(e){}applyLength();});
+      bf.textContent='Full ('+origCFG.n+')'; wrapEl.appendChild(bf);
+      var bs=mk('mb-len-short','#7A0013',function(){shortMode=true;try{localStorage.setItem('mb-exam-length','short');}catch(e){}applyLength();});
+      bs.textContent='Short ('+SHORT_N+')'; wrapEl.appendChild(bs);
+    }
     var host=document.getElementById('startbox')||document.getElementById('exam');
     if(host)host.insertBefore(wrapEl,host.firstChild);
+    if(isLong&&host){
+      var note=document.createElement('div'); note.className='mb-len-note';
+      note.style.cssText='font-size:13px;color:#444;margin:0 0 10px';
+      host.insertBefore(note,wrapEl.nextSibling);
+    }
+    applyLength();
     refresh();
   }
   function wrap(){
@@ -160,6 +201,7 @@
     }
   }
   wrap(); addToggles();
+  if(isEn)return;
   fetch('/practice-tests/'+slug+'/',{credentials:'same-origin'})
     .then(function(r){return r.ok?r.text():null;})
     .then(function(html){
