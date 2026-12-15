@@ -14,6 +14,12 @@ const MB_AUDIT_LANGS38 = ["en","am","ar","bn","de","el","es","fa","fr","gu","he"
 const MB_AUDIT_NEW7 = ["ml","sr","hr","te","so","ps","ti"];
 const MB_AUDIT_PRO = ["real-estate-ontario","real-estate-bc","real-estate-alberta","real-estate-quebec","llqp-insurance","mortgage-agent-ontario","mortgage-broker-bc","csc-securities","pal-firearms-safety","rpal-restricted-firearms"];
 function mbAudit(url, html) {
+  // Language-count fix 2026-12-15: site expanded 31 -> 38 languages;
+  // correct stale FAQ/schema/visible copy in served HTML.
+  html = html.replace(/31 languages/g, "38 languages")
+             .replace(/31-language/g, "38-language")
+             .replace(/31 種語言/g, "38 種語言")
+             .replace(/31种语言/g, "38种语言");
   const host = url.hostname.replace(/^www\./, "");
   const isMain = host === "mybonus.ca";
   const parts = url.pathname.split("/").filter(Boolean);
