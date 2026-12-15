@@ -19,11 +19,7 @@ export async function onRequest(context) {
       (url.pathname.startsWith("/tools/") || url.pathname === "/tools" ? url.pathname : "/tools" + url.pathname);
     return Response.redirect("https://mybonus.ca" + path + url.search, 301);
   }
-  let res = await context.next();
-  if (url.pathname === "/search/" || url.pathname === "/zh-hant/search/") {
-    res = new Response(res.body, res);
-    res.headers.set("x-robots-tag", "noindex, follow");
-  }
+  const res = await context.next();
   const ct = res.headers.get("content-type") || "";
   if (res.status !== 200 || !ct.includes("text/html")) return res;
   const seg = url.pathname.split("/").filter(Boolean)[0] || "";
@@ -119,6 +115,6 @@ export async function onRequest(context) {
       headerDone = true;
       el.onEndTag((end) => { if (!hasLangMenu) end.before(fullSelector, { html: true }); });
     } })
-    .on("body", { element(el) { el.prepend('<style data-mb-contrast>a.btn,.btn,button.calc,button.act,.btn2{color:#ffffff !important;-webkit-text-fill-color:#ffffff !important}a.btn:visited{color:#ffffff !important;-webkit-text-fill-color:#ffffff !important}</style>' + topNav + quick, { html: true }); el.append(pill + examBtn, { html: true }); } })
+    .on("body", { element(el) { el.prepend('<style data-mb-contrast>body a.btn,body .btn,body button.calc,body button.act,body .btn2,body .actions a,body a[style*="color:#fff" i],body a[style*="color: #fff" i],body a[style*="background:#0B6B4F" i],body a[style*="background: #0B6B4F" i],body a[style*="background:#146B3A" i],body a[style*="background:#B3001B" i],body a[style*="background:#7A0013" i],body a[style*="background:#0B2A4A" i]{color:#ffffff !important;-webkit-text-fill-color:#ffffff !important}body a[style*="background:#fff" i],body a[style*="background: #fff" i],body a[style*="background:#ffffff" i]{color:#7A0013 !important;-webkit-text-fill-color:#7A0013 !important}body a[style*="background:#FFD23F" i]{color:#1A1A1A !important;-webkit-text-fill-color:#1A1A1A !important}</style>' + topNav + quick, { html: true }); el.append(pill + examBtn, { html: true }); } })
     .transform(res);
 }
