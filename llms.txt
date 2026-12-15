@@ -60,7 +60,6 @@ MyBonus.ca is an independent guide, not a bank, brokerage, government agency or 
 - Privacy: https://mybonus.ca/privacy/
 - Terms: https://mybonus.ca/terms/
 - First credit card guide: https://mybonus.ca/credit-cards/
-- Cross-site search: https://mybonus.ca/search/
 - Verified amounts and expiry dates: https://mybonus.ca/offers/#verified-expiry
 
 ## Free tools & calculators (31 languages, each tool its own page)

@@ -19,7 +19,11 @@ export async function onRequest(context) {
       (url.pathname.startsWith("/tools/") || url.pathname === "/tools" ? url.pathname : "/tools" + url.pathname);
     return Response.redirect("https://mybonus.ca" + path + url.search, 301);
   }
-  const res = await context.next();
+  let res = await context.next();
+  if (url.pathname === "/search/" || url.pathname === "/zh-hant/search/") {
+    res = new Response(res.body, res);
+    res.headers.set("x-robots-tag", "noindex, follow");
+  }
   const ct = res.headers.get("content-type") || "";
   if (res.status !== 200 || !ct.includes("text/html")) return res;
   const seg = url.pathname.split("/").filter(Boolean)[0] || "";
