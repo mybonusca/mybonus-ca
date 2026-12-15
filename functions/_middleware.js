@@ -409,7 +409,13 @@ function mbAdCode(url,html){
 // non-English practice-test pages load /mb-en-orig.js, which fetches the English
 // page of the same exam and shows the original question/options/explanation below.
 function mbEnOrig(url,html){
+  // Dedupe topnav: some hub pages were re-uploaded with the injected nav baked
+  // into the static file, so the rewriter prepends a second one (2026-12-15).
+  let mbNavSeen=false;
+  html=html.replace(/<nav data-mb-topnav[\s\S]*?<\/nav>/g,function(m){if(mbNavSeen)return "";mbNavSeen=true;return m;});
   if(/^\/(?:[a-z]{2}(?:-[a-z]+)?\/)?practice-tests\/?$/.test(url.pathname)){
+    // Hero count baked into static hub is stale (34); nursing added 5 -> 39.
+    html=html.replace(/(<div class="mbc-count">[^<]*?)34/g,"$139");
     return html.replace(/"count":"[^"]*"/g,function(s){return s.replace("34","39");});
   }
   if(!/^\/(?:[a-z]{2}(?:-[a-z]+)?\/)?practice-tests\/[a-z0-9-]+\/?$/.test(url.pathname))return html;
