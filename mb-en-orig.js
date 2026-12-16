@@ -72,13 +72,17 @@
     });
   }
   function applyVisibility(){
+    /* English pages: the 'local' text IS English — never hide it (a stored
+       local-OFF preference from a foreign page blanked stem+options).
+       Foreign pages: keep local visible until English original has loaded. */
+    var localVisible=showLocal||isEn||!enBank;
     var qt=document.getElementById('qtext');
-    if(qt)qt.style.display=showLocal?'':'none';
-    document.querySelectorAll('.mb-local-opt').forEach(function(el){el.style.display=showLocal?'':'none';});
+    if(qt)qt.style.display=localVisible?'':'none';
+    document.querySelectorAll('.mb-local-opt').forEach(function(el){el.style.display=localVisible?'':'none';});
     document.querySelectorAll('#result .card').forEach(function(card){
       Array.prototype.forEach.call(card.children,function(ch){
         if(ch.classList&&ch.classList.contains('mb-en-review'))return;
-        ch.style.display=showLocal?'':'none';
+        ch.style.display=localVisible?'':'none';
       });
     });
   }
