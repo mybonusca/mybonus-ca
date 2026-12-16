@@ -2,7 +2,7 @@
 
 > Canadian sign-up bonuses, cashback, phone plans, driver guides, free calculators and practice tests in 38 languages. Referral/affiliate links are disclosed on-page; friend-benefit amounts and eligibility are governed by each provider's official terms. Sitemap: https://mybonus.ca/sitemap.xml
 
-## All pages (4388)
+## All pages (4418)
 - https://mybonus.ca/
 - https://mybonus.ca/wealthsimple/
 - https://mybonus.ca/am/
@@ -4583,3 +4583,33 @@ https://mybonus.ca/ti/practice-tests/rpnce-psychiatric-nursing/
 - https://mybonus.ca/hr/practice-tests/smart-serve-ontario/
 - https://mybonus.ca/te/practice-tests/smart-serve-ontario/
 - https://mybonus.ca/so/practice-tests/smart-serve-ontario/
+- https://mybonus.ca/ml/practice-tests/alberta-class-7/
+- https://mybonus.ca/ml/practice-tests/bc-class-7l/
+- https://mybonus.ca/ml/practice-tests/food-handler-ontario/
+- https://mybonus.ca/ml/practice-tests/ontario-security-guard/
+- https://mybonus.ca/ml/practice-tests/otl-insurance-ontario/
+- https://mybonus.ca/ml/practice-tests/power-engineer-4a/
+- https://mybonus.ca/ml/practice-tests/power-engineer-4b/
+- https://mybonus.ca/ml/practice-tests/quebec-class-5/
+- https://mybonus.ca/ml/practice-tests/ribo-level-1/
+- https://mybonus.ca/ml/practice-tests/smart-serve-ontario/
+- https://mybonus.ca/ps/practice-tests/alberta-class-7/
+- https://mybonus.ca/ps/practice-tests/bc-class-7l/
+- https://mybonus.ca/ps/practice-tests/food-handler-ontario/
+- https://mybonus.ca/ps/practice-tests/ontario-security-guard/
+- https://mybonus.ca/ps/practice-tests/otl-insurance-ontario/
+- https://mybonus.ca/ps/practice-tests/power-engineer-4a/
+- https://mybonus.ca/ps/practice-tests/power-engineer-4b/
+- https://mybonus.ca/ps/practice-tests/quebec-class-5/
+- https://mybonus.ca/ps/practice-tests/ribo-level-1/
+- https://mybonus.ca/ps/practice-tests/smart-serve-ontario/
+- https://mybonus.ca/ti/practice-tests/alberta-class-7/
+- https://mybonus.ca/ti/practice-tests/bc-class-7l/
+- https://mybonus.ca/ti/practice-tests/food-handler-ontario/
+- https://mybonus.ca/ti/practice-tests/ontario-security-guard/
+- https://mybonus.ca/ti/practice-tests/otl-insurance-ontario/
+- https://mybonus.ca/ti/practice-tests/power-engineer-4a/
+- https://mybonus.ca/ti/practice-tests/power-engineer-4b/
+- https://mybonus.ca/ti/practice-tests/quebec-class-5/
+- https://mybonus.ca/ti/practice-tests/ribo-level-1/
+- https://mybonus.ca/ti/practice-tests/smart-serve-ontario/
