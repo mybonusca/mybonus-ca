@@ -475,6 +475,11 @@ function mbWhiteBtn(html){
 }
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  // www -> apex 301 (2026-12-17, Mike approved): preserve path + query.
+  if (url.hostname === "www.mybonus.ca") {
+    url.protocol = "https:"; url.hostname = "mybonus.ca"; url.port = "";
+    return Response.redirect(url.toString(), 301);
+  }
   { const cm=url.pathname.match(/^\/(?:([a-z-]+)\/)?contact\/$/); if(cm&&(url.hostname==="mybonus.ca"||url.hostname==="www.mybonus.ca")&&(!cm[1]||MB_ADS.langs.includes(cm[1]))) return new Response(mbContactPage(cm[1]||"en"),{headers:{"content-type":"text/html; charset=utf-8"}}); }
   const ogm = url.pathname.match(/^\/og\/(\w+)\.jpg$/);
   if (ogm && MB_OG_IMGS[ogm[1]]) {
